@@ -55,6 +55,87 @@
     });
   }
 
+  /* ---------- Accent color theme ---------- */
+  var ACCENT_KEY = "gt-accent";
+  var VALID_ACCENTS = ["violet", "blue", "emerald", "rose", "amber", "teal"];
+  var accentPickers = Array.prototype.slice.call(document.querySelectorAll("[data-accent-picker]"));
+
+  function setAccent(accent, persist) {
+    var choice = VALID_ACCENTS.indexOf(accent) !== -1 ? accent : "violet";
+    if (choice === "violet") root.removeAttribute("data-accent");
+    else root.setAttribute("data-accent", choice);
+
+    document.querySelectorAll("[data-accent-option]").forEach(function (swatch) {
+      var active = swatch.getAttribute("data-accent-option") === choice;
+      swatch.classList.toggle("is-active", active);
+      swatch.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    if (persist) {
+      try {
+        localStorage.setItem(ACCENT_KEY, choice);
+      } catch (error) {
+        /* Storage can be unavailable in private mode. */
+      }
+    }
+
+    document.dispatchEvent(new CustomEvent("themechange", { detail: { accent: choice } }));
+  }
+
+  function closeAllAccentPopovers(exceptPicker) {
+    accentPickers.forEach(function (picker) {
+      if (picker === exceptPicker) return;
+      var btn = picker.querySelector("[data-accent-toggle]");
+      var pop = picker.querySelector("[data-accent-popover]");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+      if (pop) {
+        pop.classList.remove("is-open");
+        pop.hidden = true;
+      }
+    });
+  }
+
+  setAccent(root.getAttribute("data-accent") || "violet", false);
+
+  accentPickers.forEach(function (picker) {
+    var toggle = picker.querySelector("[data-accent-toggle]");
+    var popover = picker.querySelector("[data-accent-popover]");
+    if (!toggle || !popover) return;
+
+    toggle.addEventListener("click", function (event) {
+      event.stopPropagation();
+      var willOpen = popover.hidden;
+      closeAllAccentPopovers(picker);
+      if (willOpen) {
+        popover.hidden = false;
+        toggle.setAttribute("aria-expanded", "true");
+        window.requestAnimationFrame(function () {
+          popover.classList.add("is-open");
+        });
+      } else {
+        popover.classList.remove("is-open");
+        popover.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    popover.querySelectorAll("[data-accent-option]").forEach(function (swatch) {
+      swatch.addEventListener("click", function () {
+        setAccent(swatch.getAttribute("data-accent-option"), true);
+        closeAllAccentPopovers();
+      });
+    });
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest("[data-accent-picker]")) {
+      closeAllAccentPopovers();
+    }
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeAllAccentPopovers();
+  });
+
   /* ---------- Header, progress, scrollspy ---------- */
   var header = document.querySelector(".site-header");
   var progress = document.querySelector(".progress");

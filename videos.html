@@ -13,12 +13,19 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
     (function () {
-      var theme;
-      try { theme = localStorage.getItem("gt-theme"); } catch (error) { theme = null; }
+      var theme, accent;
+      try {
+        theme = localStorage.getItem("gt-theme");
+        accent = localStorage.getItem("gt-accent");
+      } catch (error) {
+        theme = null;
+        accent = null;
+      }
       if (!theme) {
         theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
       document.documentElement.setAttribute("data-theme", theme);
+      if (accent) document.documentElement.setAttribute("data-accent", accent);
       document.documentElement.classList.add("js");
     })();
   </script>
@@ -47,6 +54,22 @@
           </svg>
           <span class="back-label">Back to portfolio</span>
         </a>
+        <div class="accent-picker" data-accent-picker>
+          <button class="icon-btn accent-toggle" type="button" data-accent-toggle aria-label="Change color theme" aria-expanded="false" aria-haspopup="true">
+            <span class="accent-dot" aria-hidden="true"></span>
+          </button>
+          <div class="accent-popover" data-accent-popover hidden role="dialog" aria-label="Choose color theme">
+            <p class="mono-label">Color theme</p>
+            <div class="accent-swatches">
+              <button class="accent-swatch" type="button" data-accent-option="violet" style="--swatch:#5b3df5" aria-label="Purple (default)" title="Purple (default)"></button>
+              <button class="accent-swatch" type="button" data-accent-option="blue" style="--swatch:#1d5cff" aria-label="Ocean Blue" title="Ocean Blue"></button>
+              <button class="accent-swatch" type="button" data-accent-option="emerald" style="--swatch:#0f8a5f" aria-label="Emerald" title="Emerald"></button>
+              <button class="accent-swatch" type="button" data-accent-option="rose" style="--swatch:#d62d5c" aria-label="Rose" title="Rose"></button>
+              <button class="accent-swatch" type="button" data-accent-option="amber" style="--swatch:#c75b0a" aria-label="Amber" title="Amber"></button>
+              <button class="accent-swatch" type="button" data-accent-option="teal" style="--swatch:#0d8094" aria-label="Teal" title="Teal"></button>
+            </div>
+          </div>
+        </div>
         <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
             <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linecap="round" stroke-linejoin="round"/>
