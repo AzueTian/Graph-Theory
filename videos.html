@@ -85,55 +85,144 @@
 
   <main id="main">
     <section class="page-hero">
-      <div class="wrap">
-        <p class="kicker"><span>Watch</span> Our videos</p>
-        <h1>Graph theory,<br><em>in motion.</em></h1>
-        <p class="section-lede">Two explainer videos we used in our graph theory study — a short introduction and a longer lesson covering the ideas behind this portfolio.</p>
+      <div class="wrap page-hero-grid">
+        <div class="page-hero-copy">
+          <p class="hero-kicker">Screening room · 02 videos</p>
+          <h1>Graph theory,<br><em>in motion.</em></h1>
+          <p class="section-lede">Two curated explainer videos we used in our Finite Mathematics 2 study — a crisp 29-second visual hook and a full lesson unpacking vertices, edges, and networks.</p>
+        </div>
+
+        <aside class="video-index" aria-label="Video playlist" data-reveal="pop">
+          <p class="mono-label">Up next · 14:21 total</p>
+          <a class="video-index-item" href="#video-01">
+            <span class="video-index-num">01</span>
+            <span class="video-index-text">
+              <strong>What is a graph?</strong>
+              <small>Quick visual intro · 9:16</small>
+            </span>
+            <span class="video-index-dur">00:29</span>
+          </a>
+          <a class="video-index-item" href="#video-02">
+            <span class="video-index-num">02</span>
+            <span class="video-index-text">
+              <strong>Introduction to graph theory</strong>
+              <small>Full explainer lesson · 16:9</small>
+            </span>
+            <span class="video-index-dur">13:52</span>
+          </a>
+        </aside>
       </div>
     </section>
 
     <section class="section section--flush video-section">
       <div class="wrap">
-        <div class="video-feature" data-reveal>
-          <div class="video-frame">
-            <video controls playsinline preload="none" poster="assets/img/group-video-1-poster.jpg">
-              <source src="assets/video/group-video-1.mp4" type="video/mp4">
-              Your browser does not support the video tag. <a href="assets/video/group-video-1.mp4">Download the video</a>.
-            </video>
+        <!-- VIDEO 01 -->
+        <article class="video-card video-feature" id="video-01" data-reveal="pop">
+          <div class="video-stage">
+            <span class="figure-tag">Reel 01 — 9:16</span>
+            <div class="video-frame" data-video-player>
+              <video controls playsinline preload="none" poster="assets/img/group-video-1-poster.jpg">
+                <source src="assets/video/group-video-1.mp4" type="video/mp4">
+                Your browser does not support the video tag. <a href="assets/video/group-video-1.mp4">Download the video</a>.
+              </video>
+              <button class="video-play-overlay" type="button" data-video-play aria-label="Play Video 01: What is a graph?">
+                <span class="play-ring" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.8v12.4a.8.8 0 0 0 1.22.68l10.1-6.2a.8.8 0 0 0 0-1.36l-10.1-6.2A.8.8 0 0 0 8.5 5.8Z"/></svg>
+                </span>
+                <span class="play-badge">00:29</span>
+              </button>
+            </div>
           </div>
+
           <div class="video-copy">
-            <p class="mono-label">Video 01</p>
-            <h2>What is a graph?</h2>
-            <p>A short explainer that introduces graphs and where they appear — maps, social networks, and the internet.</p>
+            <p class="kicker"><span>01</span> Quick introduction</p>
+            <h2>What is a <em>graph?</em></h2>
+            <p>A fast-paced visual primer that introduces what graphs really are and reveals where they hide in plain sight — from city maps to social networks and the internet.</p>
+
+            <ul class="video-points">
+              <li>How everyday systems turn into points and lines</li>
+              <li>Real-world examples: maps, friendships, and web links</li>
+              <li>Ideal warm-up before diving into formal definitions</li>
+            </ul>
+
             <div class="meta-chips">
               <span class="chip">00:29</span>
               <span class="chip">Vertical · 9:16</span>
-              <span class="chip">MP4</span>
+              <span class="chip">MP4 · Local</span>
+            </div>
+
+            <div class="video-actions">
+              <button class="btn btn--accent btn--sm" type="button" data-trigger-video="video-01">
+                Play reel
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.8v12.4a.8.8 0 0 0 1.22.68l10.1-6.2a.8.8 0 0 0 0-1.36l-10.1-6.2A.8.8 0 0 0 8.5 5.8Z"/></svg>
+              </button>
+              <a class="btn btn--ghost btn--sm" href="#video-02">Next: Full lesson ↓</a>
             </div>
           </div>
-        </div>
+        </article>
 
-        <div class="video-wide" data-reveal>
-          <div class="video-frame">
+        <!-- VIDEO 02 -->
+        <article class="video-card video-wide" id="video-02" data-reveal="pop">
+          <div class="video-wide-head">
+            <p class="kicker"><span>02</span> Full explainer lesson</p>
+            <div class="meta-chips">
+              <span class="chip">13:52</span>
+              <span class="chip">Landscape · 16:9</span>
+              <span class="chip">MP4 · Local</span>
+            </div>
+          </div>
+
+          <div class="video-frame" data-video-player>
             <video controls playsinline preload="none" poster="assets/img/group-video-2-poster.jpg">
               <source src="assets/video/group-video-2.mp4" type="video/mp4">
               Your browser does not support the video tag. <a href="assets/video/group-video-2.mp4">Download the video</a>.
             </video>
+            <button class="video-play-overlay" type="button" data-video-play aria-label="Play Video 02: Introduction to graph theory">
+              <span class="play-ring play-ring--lg" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.8v12.4a.8.8 0 0 0 1.22.68l10.1-6.2a.8.8 0 0 0 0-1.36l-10.1-6.2A.8.8 0 0 0 8.5 5.8Z"/></svg>
+              </span>
+              <span class="play-badge">13:52 · Full lesson</span>
+            </button>
           </div>
+
           <div class="video-meta">
             <div>
-              <p class="mono-label">Video 02</p>
-              <h2>Introduction to graph theory.</h2>
+              <h2>Introduction to <em>graph theory.</em></h2>
+              <p>A deeper guided walkthrough of vertices, edges, degrees, graph classifications, and how mathematical connections model real-world problems.</p>
             </div>
-            <div class="meta-chips">
-              <span class="chip">13:52</span>
-              <span class="chip">Landscape · 16:9</span>
-              <span class="chip">MP4</span>
+            <div class="video-actions">
+              <button class="btn btn--accent btn--sm" type="button" data-trigger-video="video-02">
+                Play lesson
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.8v12.4a.8.8 0 0 0 1.22.68l10.1-6.2a.8.8 0 0 0 0-1.36l-10.1-6.2A.8.8 0 0 0 8.5 5.8Z"/></svg>
+              </button>
+              <a class="btn btn--ghost btn--sm" href="index.html#discoveries">Read notes →</a>
             </div>
           </div>
+        </article>
+
+        <div class="video-note" data-reveal="soft">
+          <span class="video-note-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 11v5M12 8h.01" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <p>Videos are stored locally in <span class="mono">assets/video/</span> and load only when you press play. They are included here for educational reference; all rights belong to their original creators.</p>
         </div>
 
-        <p class="video-note">Videos are stored locally in <span class="mono">assets/video/</span> and load only when you press play. They are used here for educational reference; all rights belong to their original creators.</p>
+        <div class="cta-band" data-reveal>
+          <div>
+            <p class="mono-label">Ready to test yourself?</p>
+            <h3>Put the ideas into practice.</h3>
+            <p>Jump back to our portfolio to explore all nine graph types and try the five-question self-check quiz.</p>
+          </div>
+          <a class="btn btn--accent" href="index.html#practice">
+            Take the quiz
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
       </div>
     </section>
   </main>
@@ -155,7 +244,7 @@
       </div>
       <div class="footer-bottom">
         <p>© <span data-year>2026</span> · Our learning journey</p>
-        <p>Built with vanilla HTML, CSS &amp; JavaScript</p>
+        <p>Created and made with love ♥ by Jhon Christian Manlangit and his groupmates</p>
         <a href="index.html">Back to portfolio ↑</a>
       </div>
     </div>

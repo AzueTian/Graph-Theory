@@ -291,9 +291,11 @@
     [".hero-visual .figure-tag", "soft"],
     [".hero-visual .formula-chip", "pop"],
     [".hero-visual .graph-badge", "pop"],
+    [".page-hero .hero-kicker", ""],
     [".page-hero .kicker", ""],
     [".page-hero h1", ""],
     [".page-hero .section-lede", ""],
+    [".video-index-item", "soft"],
 
     // Section & block headers
     [".section-head > *", ""],
@@ -329,9 +331,12 @@
     // Videos page
     [".video-feature .video-frame", "pop"],
     [".video-copy > *", ""],
+    [".video-points > li", "soft"],
+    [".video-wide-head > *", ""],
     [".video-wide .video-frame", "pop"],
     [".video-meta > *", ""],
     [".meta-chips > .chip", "pop"],
+    [".video-actions > *", "pop"],
     [".video-note", "soft"],
 
     // Footer
@@ -376,7 +381,10 @@
     [".path-card > ul", 55, 200],
     [".reflection-side", 65, 200],
     [".reflection-body", 60, 280],
+    [".video-index", 70, 200],
     [".video-copy", 65, 260],
+    [".video-points", 55, 200],
+    [".video-actions", 65, 160],
     [".footer-nav", 35, 320],
     [".footer-bottom", 60, 180]
   ].forEach(function (cfg) {
@@ -526,6 +534,106 @@
     }
 
     updateQuizStatus();
+  }
+
+  /* ---------- Video players (custom play overlay + single active playback) ---------- */
+  var videoPlayers = Array.prototype.slice.call(document.querySelectorAll("[data-video-player]"));
+  if (videoPlayers.length) {
+    var allVideos = videoPlayers
+      .map(function (wrap) { return wrap.querySelector("video"); })
+      .filter(Boolean);
+
+    function playVideoElement(video, overlay) {
+      if (!video) return;
+      if (overlay) overlay.classList.add("is-hidden");
+      var playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(function () {});
+      }
+    }
+
+    videoPlayers.forEach(function (wrap) {
+      var video = wrap.querySelector("video");
+      var overlay = wrap.querySelector("[data-video-play]");
+      if (!video) return;
+
+      if (overlay) {
+        overlay.addEventListener("click", function () {
+          playVideoElement(video, overlay);
+        });
+      }
+
+      video.addEventListener("play", function () {
+        if (overlay) overlay.classList.add("is-hidden");
+        allVideos.forEach(function (other) {
+          if (other !== video && !other.paused) other.pause();
+        });
+      });
+
+      video.addEventListener("ended", function () {
+        if (overlay) overlay.classList.remove("is-hidden");
+      });
+    });
+
+    document.querySelectorAll("[data-trigger-video]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var targetId = btn.getAttribute("data-trigger-video");
+        var container = targetId ? document.getElementById(targetId) : null;
+        if (!container) return;
+        var video = container.querySelector("video");
+        var overlay = container.querySelector("[data-video-play]");
+        playVideoElement(video, overlay);
+      });
+    });
+  }
+
+  /* ---------- Typewriter loop ---------- */
+  var typeTargets = Array.prototype.slice.call(document.querySelectorAll("[data-type-loop]"));
+  if (typeTargets.length && !reduceMotion) {
+    typeTargets.forEach(function (el) {
+      var fullText = el.getAttribute("data-type-loop") || el.textContent.trim();
+      var index = fullText.length;
+      var deleting = true;
+      var timer = null;
+
+      el.setAttribute("aria-label", fullText);
+      el.classList.add("is-typing");
+
+      function schedule(delay) {
+        if (timer) window.clearTimeout(timer);
+        timer = window.setTimeout(tick, delay);
+      }
+
+      function tick() {
+        if (document.hidden) {
+          schedule(500);
+          return;
+        }
+
+        if (deleting) {
+          index -= 1;
+          el.textContent = fullText.slice(0, index);
+          if (index <= 0) {
+            deleting = false;
+            schedule(420);
+          } else {
+            schedule(55);
+          }
+        } else {
+          index += 1;
+          el.textContent = fullText.slice(0, index);
+          if (index >= fullText.length) {
+            deleting = true;
+            schedule(2800);
+          } else {
+            schedule(105);
+          }
+        }
+      }
+
+      // Hold the full word for a few seconds after page load, then loop.
+      schedule(2600);
+    });
   }
 
   /* ---------- Year ---------- */

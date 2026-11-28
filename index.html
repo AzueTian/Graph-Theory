@@ -160,7 +160,7 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="hero-kicker">Finite Mathematics 2 · E-Portfolio</p>
-          <h1>The beauty of<br><em>connections.</em></h1>
+          <h1>The beauty of<br><em class="type-word" data-type-loop="connections.">connections.</em></h1>
           <p class="hero-lede">Graph theory is the mathematics of relationships — of people, places, routes, and ideas. This is our journey through vertices, edges, and the networks that hold the world together.</p>
           <div class="hero-actions">
             <a class="btn btn--accent" href="#discoveries">
@@ -409,50 +409,98 @@
 
         <div class="block-head" data-reveal>
           <h3>The vocabulary</h3>
-          <p class="mono-label">Seven core ideas</p>
+          <p class="mono-label">07 core ideas</p>
         </div>
-        <div class="grid grid--4" data-reveal-group>
+        <div class="vocab-grid" data-reveal-group>
           <article class="card concept-card">
-            <span class="concept-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/></svg>
-            </span>
-            <div><h3>Vertex</h3><p>A point or node representing an object.</p></div>
+            <div class="concept-top">
+              <span class="concept-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/></svg>
+              </span>
+              <span class="concept-meta">01 · v ∈ V</span>
+            </div>
+            <div class="concept-body">
+              <h3>Vertex</h3>
+              <p>A point or node representing an object in the network.</p>
+            </div>
           </article>
+
           <article class="card concept-card">
-            <span class="concept-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M7.2 12h9.6" stroke-linecap="round"/></svg>
-            </span>
-            <div><h3>Edge</h3><p>A line connecting two vertices.</p></div>
+            <div class="concept-top">
+              <span class="concept-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M7.2 12h9.6" stroke-linecap="round"/></svg>
+              </span>
+              <span class="concept-meta">02 · {u, v}</span>
+            </div>
+            <div class="concept-body">
+              <h3>Edge</h3>
+              <p>A line connecting two vertices to show a relationship.</p>
+            </div>
           </article>
+
           <article class="card concept-card">
-            <span class="concept-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 9V4M14.6 13.5 19 17M9.4 13.5 5 17" stroke-linecap="round"/></svg>
-            </span>
-            <div><h3>Degree</h3><p>The number of edges attached to a vertex.</p></div>
+            <div class="concept-top">
+              <span class="concept-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 9V4M14.6 13.5 19 17M9.4 13.5 5 17" stroke-linecap="round"/></svg>
+              </span>
+              <span class="concept-meta">03 · deg(v)</span>
+            </div>
+            <div class="concept-body">
+              <h3>Degree</h3>
+              <p>The number of edges attached to a vertex.</p>
+            </div>
           </article>
+
           <article class="card concept-card">
-            <span class="concept-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18 18 6M12 6h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <div><h3>Arc</h3><p>A directed edge with a one-way arrow.</p></div>
+            <div class="concept-top">
+              <span class="concept-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18 18 6M12 6h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="concept-meta">04 · u → v</span>
+            </div>
+            <div class="concept-body">
+              <h3>Arc</h3>
+              <p>A directed edge with a one-way arrow from one vertex to another.</p>
+            </div>
           </article>
+
           <article class="card concept-card">
-            <span class="concept-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5" cy="17" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="M6.7 15.5 10.3 8.5M13.7 8.5l3.6 7" stroke-linecap="round"/></svg>
-            </span>
-            <div><h3>Path</h3><p>A sequence of vertices connected by edges.</p></div>
+            <div class="concept-top">
+              <span class="concept-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5" cy="17" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="M6.7 15.5 10.3 8.5M13.7 8.5l3.6 7" stroke-linecap="round"/></svg>
+              </span>
+              <span class="concept-meta">05 · v₁–vₖ</span>
+            </div>
+            <div class="concept-body">
+              <h3>Path</h3>
+              <p>A sequence of vertices connected step by step by edges.</p>
+            </div>
           </article>
+
           <article class="card concept-card">
-            <span class="concept-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12a8 8 0 1 1-2.3-5.6" stroke-linecap="round"/><path d="M20 4v4h-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <div><h3>Cycle</h3><p>A path that begins and ends at the same vertex.</p></div>
+            <div class="concept-top">
+              <span class="concept-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12a8 8 0 1 1-2.3-5.6" stroke-linecap="round"/><path d="M20 4v4h-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="concept-meta">06 · v₁ = vₖ</span>
+            </div>
+            <div class="concept-body">
+              <h3>Cycle</h3>
+              <p>A closed path that begins and ends at the same vertex.</p>
+            </div>
           </article>
-          <article class="card concept-card">
-            <span class="concept-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="18" r="2"/><path d="M8 7h8M7 8.8l4 7.4M17 8.8l-4 7.4" stroke-linecap="round"/></svg>
-            </span>
-            <div><h3>Connected graph</h3><p>Every pair of vertices has a path between them.</p></div>
+
+          <article class="card concept-card concept-card--wide">
+            <div class="concept-top">
+              <span class="concept-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="18" r="2"/><path d="M8 7h8M7 8.8l4 7.4M17 8.8l-4 7.4" stroke-linecap="round"/></svg>
+              </span>
+              <span class="concept-meta">07 · ∀ u, v ∈ V</span>
+            </div>
+            <div class="concept-body">
+              <h3>Connected <em>graph</em></h3>
+              <p>A unified network where every pair of vertices has a path linking them together — no vertex is left isolated.</p>
+            </div>
           </article>
         </div>
 
@@ -1093,7 +1141,7 @@
       </div>
       <div class="footer-bottom">
         <p>© <span data-year>2026</span> · Our learning journey</p>
-        <p>Built with vanilla HTML, CSS &amp; JavaScript</p>
+        <p>Created and made with love ♥ by Jhon Christian Manlangit and his groupmates</p>
         <a href="#home">Back to top ↑</a>
       </div>
     </div>
