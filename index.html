@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graph Theory — The Beauty of Connections</title>
+  <meta name="description" content="A Finite Mathematics 2 e-portfolio exploring graph theory: vertices, edges, graph types, Eulerian and Hamiltonian paths, and the networks all around us.">
+  <meta name="theme-color" content="#f5f2ea">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("gt-theme"); } catch (error) { theme = null; }
+      if (!theme) {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home" aria-label="Graph Theory e-portfolio, back to top">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M8 9 24 7M8 9 15 24M24 7 15 24M24 7 26 24M15 24 26 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="8" cy="9" r="2.4" fill="currentColor"/>
+          <circle cx="24" cy="7" r="2.4" fill="currentColor"/>
+          <circle cx="15" cy="24" r="2.4" fill="currentColor"/>
+          <circle cx="26" cy="24" r="2.4" fill="currentColor" opacity=".45"/>
+        </svg>
+        <span class="brand-text">Graph Theory<small>E-Portfolio</small></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#start">Start</a>
+        <a href="#discoveries">Discoveries</a>
+        <a href="#practice">Practice</a>
+        <a href="#paths">Paths</a>
+        <a href="#applications">Applications</a>
+        <a href="#reflection">Reflection</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <a class="btn btn--sm" href="videos.html">Watch videos</a>
+        <button class="icon-btn menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 8h16M4 16h16" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="mobile-top">
+      <a class="brand" href="#home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M8 9 24 7M8 9 15 24M24 7 15 24M24 7 26 24M15 24 26 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="8" cy="9" r="2.4" fill="currentColor"/>
+          <circle cx="24" cy="7" r="2.4" fill="currentColor"/>
+          <circle cx="15" cy="24" r="2.4" fill="currentColor"/>
+          <circle cx="26" cy="24" r="2.4" fill="currentColor" opacity=".45"/>
+        </svg>
+        <span class="brand-text">Graph Theory<small>E-Portfolio</small></span>
+      </a>
+      <button class="icon-btn" type="button" data-menu-close aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-links" aria-label="Mobile">
+      <a href="#about">About <span>01</span></a>
+      <a href="#start">Starting point <span>02</span></a>
+      <a href="#discoveries">Discoveries <span>03</span></a>
+      <a href="#practice">Practice <span>04</span></a>
+      <a href="#paths">Eulerian &amp; Hamiltonian <span>05</span></a>
+      <a href="#challenges">Challenges <span>06</span></a>
+      <a href="#applications">Applications <span>07</span></a>
+      <a href="#reflection">Reflection <span>08</span></a>
+      <a href="videos.html">Videos <span>↗</span></a>
+    </nav>
+
+    <div class="mobile-menu-foot">
+      <a class="btn btn--accent" href="videos.html">Watch our videos</a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- HOME -->
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">Finite Mathematics 2 · E-Portfolio</p>
+          <h1>The beauty of<br><em>connections.</em></h1>
+          <p class="hero-lede">Graph theory is the mathematics of relationships — of people, places, routes, and ideas. This is our journey through vertices, edges, and the networks that hold the world together.</p>
+          <div class="hero-actions">
+            <a class="btn btn--accent" href="#discoveries">
+              Explore the journey
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn btn--ghost" href="videos.html">Watch our videos</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>07</strong><span>Members</span></div>
+            <div class="hero-stat"><strong>09</strong><span>Graph types</span></div>
+            <div class="hero-stat"><strong>05</strong><span>Practice questions</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <canvas id="network"></canvas>
+          <span class="figure-tag">Fig. 01 — A living network</span>
+          <div class="formula-chip">Σ deg(v) = 2|E|</div>
+          <div class="graph-badge">
+            <p class="mono-label">G = (V, E)</p>
+            <p>Seven people, one connected group.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker"><span>01</span> Introduction</p>
+          <h2>Welcome to our <em>math journey.</em></h2>
+          <p class="section-lede">We are a group of learners exploring graph theory and discovering how mathematical connections explain the world around us. This portfolio collects the concepts, examples, challenges, and real-life applications we found along the way.</p>
+        </div>
+
+        <div class="grid grid--2" data-reveal-group>
+          <article class="card feature-card">
+            <div>
+              <p class="mono-label">Our topic</p>
+              <h3>Graph <em>theory</em></h3>
+            </div>
+            <div>
+              <p>The mathematical study of vertices, edges, and the relationships between them.</p>
+              <span class="formula-tag">G = (V, E)</span>
+            </div>
+          </article>
+
+          <article class="card feature-card">
+            <div>
+              <p class="mono-label">Our mission</p>
+              <h3>Connect ideas to the <em>real world.</em></h3>
+            </div>
+            <div>
+              <p>To understand mathematical networks and discover how they help solve problems in technology, travel, and everyday life.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="members-head" data-reveal>
+          <h3>Meet the group</h3>
+          <p class="mono-label">07 members · one network</p>
+        </div>
+
+        <div class="member-grid" data-reveal-group>
+          <article class="member">
+            <div class="member-photo">
+              <img src="assets/img/members/nikki-cabatingan.jpg" alt="Portrait of Nikki Me Cabatingan" loading="lazy" decoding="async">
+            </div>
+            <div class="member-meta">
+              <h3>Nikki Me Cabatingan</h3>
+              <p>Group member</p>
+            </div>
+          </article>
+
+          <article class="member">
+            <div class="member-photo">
+              <img src="assets/img/members/jhon-christian-manlangit.jpg" alt="Portrait of Jhon Christian Manlangit" loading="lazy" decoding="async">
+            </div>
+            <div class="member-meta">
+              <h3>Jhon Christian Manlangit</h3>
+              <p>Group member</p>
+            </div>
+          </article>
+
+          <article class="member">
+            <div class="member-photo">
+              <img src="assets/img/members/mary-christine-lagare.jpg" alt="Portrait of Mary Christine Lagare" loading="lazy" decoding="async">
+            </div>
+            <div class="member-meta">
+              <h3>Mary Christine Lagare</h3>
+              <p>Group member</p>
+            </div>
+          </article>
+
+          <article class="member">
+            <div class="member-photo">
+              <img src="assets/img/members/aldry-galo.jpg" alt="Portrait of Aldry Boniel Galo" loading="lazy" decoding="async">
+            </div>
+            <div class="member-meta">
+              <h3>Aldry Boniel Galo</h3>
+              <p>Group member</p>
+            </div>
+          </article>
+
+          <article class="member">
+            <div class="member-photo">
+              <img src="assets/img/members/asia-labe.jpg" alt="Portrait of Asia Labe" loading="lazy" decoding="async">
+            </div>
+            <div class="member-meta">
+              <h3>Asia Labe</h3>
+              <p>Group member</p>
+            </div>
+          </article>
+
+          <article class="member">
+            <div class="member-photo">
+              <img src="assets/img/members/chris-lopez.jpg" alt="Portrait of Chris Meguil Lopez" loading="lazy" decoding="async">
+            </div>
+            <div class="member-meta">
+              <h3>Chris Meguil Lopez</h3>
+              <p>Group member</p>
+            </div>
+          </article>
+
+          <article class="member">
+            <div class="member-photo">
+              <img src="assets/img/members/shelainie-bulaybulay.jpg" alt="Portrait of Shelainie Bulay-bulay" loading="lazy" decoding="async">
+            </div>
+            <div class="member-meta">
+              <h3>Shelainie Bulay-bulay</h3>
+              <p>Group member</p>
+            </div>
+          </article>
+
+          <article class="member">
+            <div class="member-photo group-tile">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M7 9 24 7M7 9 15 24M24 7 15 24M24 7 26 24M15 24 26 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="7" cy="9" r="2.4" fill="currentColor"/>
+                <circle cx="24" cy="7" r="2.4" fill="currentColor"/>
+                <circle cx="15" cy="24" r="2.4" fill="currentColor"/>
+                <circle cx="26" cy="24" r="2.4" fill="currentColor" opacity=".55"/>
+              </svg>
+              <p>One group.<br>Many connections.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STARTING POINT -->
+    <section class="section" id="start">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker"><span>02</span> Our starting point</p>
+          <h2>Where our journey <em>begins.</em></h2>
+          <p class="section-lede">Before learning graph theory, we knew graphs could represent information. We wanted to discover how points and connections could explain relationships and networks — and where those ideas show up in real life.</p>
+        </div>
+
+        <div class="grid grid--3" data-reveal-group>
+          <article class="card step-card">
+            <span class="step-num">01</span>
+            <h3>Understand</h3>
+            <p>Learn the basic terms, concepts, and properties of graph theory.</p>
+          </article>
+          <article class="card step-card">
+            <span class="step-num">02</span>
+            <h3>Apply</h3>
+            <p>Practice solving problems using graph theory principles and formulas.</p>
+          </article>
+          <article class="card step-card">
+            <span class="step-num">03</span>
+            <h3>Discover</h3>
+            <p>Explore how graphs are used in everyday life and technology.</p>
+          </article>
+        </div>
+
+        <div class="questions-panel" data-reveal>
+          <div>
+            <p class="kicker">Questions we asked</p>
+            <h3>What we wanted<br>to find out.</h3>
+          </div>
+          <ol class="question-list">
+            <li><span>01</span> What are vertices and edges?</li>
+            <li><span>02</span> How are different types of graphs classified?</li>
+            <li><span>03</span> How can graph theory help find routes?</li>
+            <li><span>04</span> Where can we see graph theory in everyday life?</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCOVERIES -->
+    <section class="section" id="discoveries">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker"><span>03</span> Our mathematical discoveries</p>
+          <h2>Understanding <em>graph theory.</em></h2>
+          <p class="section-lede">A graph is a mathematical structure made of vertices and edges. We write it as <span class="mono">G = (V, E)</span>, where <span class="mono">V</span> is the set of vertices and <span class="mono">E</span> is the set of edges.</p>
+        </div>
+
+        <div class="figure-panel" data-reveal>
+          <figure class="figure-canvas">
+            <svg class="graph-svg" viewBox="0 0 480 300" role="img" aria-label="A graph with four vertices labeled A, B, C, and D, connected by five edges.">
+              <line class="g-edge" x1="130" y1="80" x2="350" y2="80"/>
+              <line class="g-edge" x1="130" y1="80" x2="130" y2="220"/>
+              <line class="g-edge" x1="350" y1="80" x2="350" y2="220"/>
+              <line class="g-edge g-edge--accent" x1="350" y1="80" x2="130" y2="220"/>
+              <line class="g-edge" x1="350" y1="220" x2="130" y2="220"/>
+              <circle class="g-node g-node--accent" cx="130" cy="80" r="16"/>
+              <circle class="g-node g-node--accent" cx="350" cy="80" r="16"/>
+              <circle class="g-node g-node--accent" cx="350" cy="220" r="16"/>
+              <circle class="g-node g-node--accent" cx="130" cy="220" r="16"/>
+              <text class="g-label" x="130" y="52" text-anchor="middle">A</text>
+              <text class="g-label" x="350" y="52" text-anchor="middle">B</text>
+              <text class="g-label" x="350" y="252" text-anchor="middle">C</text>
+              <text class="g-label" x="130" y="252" text-anchor="middle">D</text>
+            </svg>
+            <figcaption>Fig. 02 — Four vertices, five edges, one connected structure.</figcaption>
+          </figure>
+          <div class="figure-side">
+            <div>
+              <p class="mono-label">Vertices</p>
+              <div class="chips"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+            </div>
+            <div>
+              <p class="mono-label">Edges</p>
+              <p class="mono">AB · AD · BC<br>BD · CD</p>
+            </div>
+            <div>
+              <p class="mono-label">Degrees</p>
+              <ul class="degree-list">
+                <li>A <span>2</span></li>
+                <li>B <span>3</span></li>
+                <li>C <span>2</span></li>
+                <li>D <span>3</span></li>
+              </ul>
+            </div>
+            <p class="figure-note">The degree sum is 10, which equals 2 × 5 edges.</p>
+          </div>
+        </div>
+
+        <div class="block-head" data-reveal>
+          <h3>The vocabulary</h3>
+          <p class="mono-label">Seven core ideas</p>
+        </div>
+        <div class="grid grid--4" data-reveal-group>
+          <article class="card concept-card">
+            <span class="concept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/></svg>
+            </span>
+            <div><h3>Vertex</h3><p>A point or node representing an object.</p></div>
+          </article>
+          <article class="card concept-card">
+            <span class="concept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M7.2 12h9.6" stroke-linecap="round"/></svg>
+            </span>
+            <div><h3>Edge</h3><p>A line connecting two vertices.</p></div>
+          </article>
+          <article class="card concept-card">
+            <span class="concept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 9V4M14.6 13.5 19 17M9.4 13.5 5 17" stroke-linecap="round"/></svg>
+            </span>
+            <div><h3>Degree</h3><p>The number of edges attached to a vertex.</p></div>
+          </article>
+          <article class="card concept-card">
+            <span class="concept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18 18 6M12 6h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div><h3>Arc</h3><p>A directed edge with a one-way arrow.</p></div>
+          </article>
+          <article class="card concept-card">
+            <span class="concept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5" cy="17" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="M6.7 15.5 10.3 8.5M13.7 8.5l3.6 7" stroke-linecap="round"/></svg>
+            </span>
+            <div><h3>Path</h3><p>A sequence of vertices connected by edges.</p></div>
+          </article>
+          <article class="card concept-card">
+            <span class="concept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12a8 8 0 1 1-2.3-5.6" stroke-linecap="round"/><path d="M20 4v4h-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div><h3>Cycle</h3><p>A path that begins and ends at the same vertex.</p></div>
+          </article>
+          <article class="card concept-card">
+            <span class="concept-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="18" r="2"/><path d="M8 7h8M7 8.8l4 7.4M17 8.8l-4 7.4" stroke-linecap="round"/></svg>
+            </span>
+            <div><h3>Connected graph</h3><p>Every pair of vertices has a path between them.</p></div>
+          </article>
+        </div>
+
+        <div class="block-head" data-reveal>
+          <h3>Types of graphs</h3>
+          <p class="mono-label">09 structures</p>
+        </div>
+        <p class="section-lede type-lede" data-reveal>Each graph type follows its own rules about how vertices and edges can connect.</p>
+
+        <div class="type-grid" data-reveal-group>
+          <article class="type-card">
+            <div class="type-figure">
+              <svg class="graph-svg" viewBox="0 0 400 240" role="img" aria-label="Simple undirected graph with four vertices forming a square.">
+                <line class="g-edge" x1="120" y1="60" x2="280" y2="60"/>
+                <line class="g-edge" x1="280" y1="60" x2="280" y2="168"/>
+                <line class="g-edge" x1="280" y1="168" x2="120" y2="168"/>
+                <line class="g-edge" x1="120" y1="168" x2="120" y2="60"/>
+                <circle class="g-node g-node--accent" cx="120" cy="60" r="13"/>
+                <circle class="g-node g-node--accent" cx="280" cy="60" r="13"/>
+                <circle class="g-node g-node--accent" cx="280" cy="168" r="13"/>
+                <circle class="g-node g-node--accent" cx="120" cy="168" r="13"/>
+                <text class="g-label" x="120" y="38" text-anchor="middle">A</text>
+                <text class="g-label" x="280" y="38" text-anchor="middle">B</text>
+                <text class="g-label" x="280" y="202" text-anchor="middle">C</text>
+                <text class="g-label" x="120" y="202" text-anchor="middle">D</text>
+              </svg>
+            </div>
+            <h3>Simple graph</h3>
+            <p>No loops and no multiple edges. Each connection is undirected.</p>
+          </article>
+
+          <article class="type-card">
+            <div class="type-figure">
+              <svg class="graph-svg" viewBox="0 0 400 240" role="img" aria-label="Directed graph with four vertices and arrows forming a cycle.">
+                <defs>
+                  <marker id="arrow-directed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 0 10 5 0 10Z" fill="var(--accent)"/>
+                  </marker>
+                </defs>
+                <line class="g-edge g-edge--accent" x1="140" y1="60" x2="260" y2="60" marker-end="url(#arrow-directed)"/>
+                <line class="g-edge g-edge--accent" x1="280" y1="80" x2="280" y2="148" marker-end="url(#arrow-directed)"/>
+                <line class="g-edge g-edge--accent" x1="260" y1="168" x2="140" y2="168" marker-end="url(#arrow-directed)"/>
+                <line class="g-edge g-edge--accent" x1="120" y1="148" x2="120" y2="80" marker-end="url(#arrow-directed)"/>
+                <circle class="g-node g-node--accent" cx="120" cy="60" r="13"/>
+                <circle class="g-node g-node--accent" cx="280" cy="60" r="13"/>
+                <circle class="g-node g-node--accent" cx="280" cy="168" r="13"/>
+                <circle class="g-node g-node--accent" cx="120" cy="168" r="13"/>
+                <text class="g-label" x="120" y="38" text-anchor="middle">A</text>
+                <text class="g-label" x="280" y="38" text-anchor="middle">B</text>
+                <text class="g-label" x="280" y="202" text-anchor="middle">C</text>
+                <text class="g-label" x="120" y="202" text-anchor="middle">D</text>
+              </svg>
+            </div>
+            <h3>Directed graph</h3>
+            <p>Every edge has a direction, shown by an arrow.</p>
+          </article>
+
+          <article class="type-card">
+            <div class="type-figure">
+              <svg class="graph-svg" viewBox="0 0 400 240" role="img" aria-label="Weighted graph with four vertices and edge weights five, two, four, and three.">
+                <line class="g-edge" x1="120" y1="60" x2="280" y2="60"/>
+                <line class="g-edge" x1="280" y1="60" x2="280" y2="168"/>
+                <line class="g-edge" x1="280" y1="168" x2="120" y2="168"/>
+                <line class="g-edge" x1="120" y1="168" x2="120" y2="60"/>
+                <circle class="g-node g-node--accent" cx="120" cy="60" r="13"/>
+                <circle class="g-node g-node--accent" cx="280" cy="60" r="13"/>
+                <circle class="g-node g-node--accent" cx="280" cy="168" r="13"/>
+                <circle class="g-node g-node--accent" cx="120" cy="168" r="13"/>
+                <rect class="g-weight-bg" x="186" y="50" width="28" height="20" rx="6"/>
+                <rect class="g-weight-bg" x="266" y="104" width="28" height="20" rx="6"/>
+                <rect class="g-weight-bg" x="186" y="158" width="28" height="20" rx="6"/>
+                <rect class="g-weight-bg" x="106" y="104" width="28" height="20" rx="6"/>
+                <text class="g-weight" x="200" y="64" text-anchor="middle">5</text>
+                <text class="g-weight" x="280" y="118" text-anchor="middle">2</text>
+                <text class="g-weight" x="200" y="172" text-anchor="middle">4</text>
+                <text class="g-weight" x="120" y="118" text-anchor="middle">3</text>
+                <text class="g-label" x="120" y="38" text-anchor="middle">A</text>
+                <text class="g-label" x="280" y="38" text-anchor="middle">B</text>
+                <text class="g-label" x="280" y="202" text-anchor="middle">C</text>
+                <text class="g-label" x="120" y="202" text-anchor="middle">D</text>
+              </svg>
+            </div>
+            <h3>Weighted graph</h3>
+            <p>Edges carry values such as distance, time, or cost.</p>
+          </article>
+
+          <article class="type-card">
+            <div class="type-figure">
+              <svg class="graph-svg" viewBox="0 0 400 240" role="img" aria-label="Complete graph with four vertices where every pair is connected.">
+                <line class="g-edge" x1="120" y1="60" x2="280" y2="60"/>
+                <line class="g-edge" x1="120" y1="60" x2="280" y2="168"/>
+                <line class="g-edge" x1="120" y1="60" x2="120" y2="168"/>
+                <line class="g-edge" x1="280" y1="60" x2="280" y2="168"/>
+                <line class="g-edge" x1="280" y1="60" x2="120" y2="168"/>
+                <line class="g-edge" x1="280" y1="168" x2="120" y2="168"/>
+                <circle class="g-node g-node--accent" cx="120" cy="60" r="13"/>
+                <circle class="g-node g-node--accent" cx="280" cy="60" r="13"/>
+                <circle class="g-node g-node--accent" cx="280" cy="168" r="13"/>
+                <circle class="g-node g-node--accent" cx="120" cy="168" r="13"/>
+                <text class="g-label" x="120" y="38" text-anchor="middle">A</text>
+                <text class="g-label" x="280" y="38" text-anchor="middle">B</text>
+                <text class="g-label" x="280" y="202" text-anchor="middle">C</text>
+                <text class="g-label" x="120" y="202" text-anchor="middle">D</text>
+              </svg>
+            </div>
+            <h3>Complete graph</h3>
+            <p>Every pair of distinct vertices is connected.</p>
+          </article>
+
+          <article class="type-card">
+            <div class="type-figure">
+              <svg class="graph-svg" viewBox="0 0 400 240" role="img" aria-label="Path graph with four vertices connected end to end.">
+                <line class="g-edge" x1="70" y1="120" x2="157" y2="120"/>
+                <line class="g-edge" x1="157" y1="120" x2="243" y2="120"/>
+                <line class="g-edge" x1="243" y1="120" x2="330" y2="120"/>
+                <circle class="g-node g-node--accent" cx="70" cy="120" r="13"/>
+                <circle class="g-node g-node--accent" cx="157" cy="120" r="13"/>
+                <circle class="g-node g-node--accent" cx="243" cy="120" r="13"/>
+                <circle class="g-node g-node--accent" cx="330" cy="120" r="13"/>
+                <text class="g-label" x="70" y="94" text-anchor="middle">A</text>
+                <text class="g-label" x="157" y="94" text-anchor="middle">B</text>
+                <text class="g-label" x="243" y="94" text-anchor="middle">C</text>
+                <text class="g-label" x="330" y="94" text-anchor="middle">D</text>
+                <text class="g-note" x="200" y="176" text-anchor="middle">P₄</text>
+              </svg>
+            </div>
+            <h3>Path graph</h3>
+            <p>A single sequence of vertices connected end to end.</p>
+          </article>
+
+          <article class="type-card">
+            <div class="type-figure">
+              <svg class="graph-svg" viewBox="0 0 400 240" role="img" aria-label="Cycle graph with three vertices connected in a triangle.">
+                <line class="g-edge" x1="200" y1="58" x2="305" y2="180"/>
+                <line class="g-edge" x1="305" y1="180" x2="95" y2="180"/>
+                <line class="g-edge" x1="95" y1="180" x2="200" y2="58"/>
+                <circle class="g-node g-node--accent" cx="200" cy="58" r="13"/>
+                <circle class="g-node g-node--accent" cx="305" cy="180" r="13"/>
+                <circle class="g-node g-node--accent" cx="95" cy="180" r="13"/>
+                <text class="g-label" x="200" y="34" text-anchor="middle">A</text>
+                <text class="g-label" x="330" y="192" text-anchor="middle">B</text>
+                <text class="g-label" x="70" y="192" text-anchor="middle">C</text>
+                <text class="g-note" x="200" y="144" text-anchor="middle">C₃</text>
+              </svg>
+            </div>
+            <h3>Cycle graph</h3>
+            <p>A path that begins and ends at the same vertex.</p>
+          </article>
+
+          <article class="type-card">
+            <div class="type-figure">
+              <svg class="graph-svg" viewBox="0 0 400 240" role="img" aria-label="Tree graph with seven vertices and no cycles.">
+                <line class="g-edge" x1="200" y1="46" x2="116" y2="108"/>
+                <line class="g-edge" x1="200" y1="46" x2="284" y2="108"/>
+                <line class="g-edge" x1="116" y1="108" x2="56" y2="178"/>
+                <line class="g-edge" x1="116" y1="108" x2="162" y2="178"/>
+                <line class="g-edge" x1="284" y1="108" x2="238" y2="178"/>
+                <line class="g-edge" x1="284" y1="108" x2="344" y2="178"/>
+                <circle class="g-node g-node--accent" cx="200" cy="46" r="12"/>
+                <circle class="g-node g-node--accent" cx="116" cy="108" r="12"/>
+                <circle class="g-node g-node--accent" cx="284" cy="108" r="12"/>
+                <circle class="g-node g-node--accent" cx="56" cy="178" r="12"/>
+                <circle class="g-node g-node--accent" cx="162" cy="178" r="12"/>
+                <circle class="g-node g-node--accent" cx="238" cy="178" r="12"/>
+                <circle class="g-node g-node--accent" cx="344" cy="178" r="12"/>
+                <text class="g-label" x="200" y="24" text-anchor="middle">A</text>
+                <text class="g-label" x="116" y="86" text-anchor="middle">B</text>
+                <text class="g-label" x="284" y="86" text-anchor="middle">C</text>
+                <text class="g-label" x="56" y="210" text-anchor="middle">D</text>
+                <text class="g-label" x="162" y="210" text-anchor="middle">E</text>
+                <text class="g-label" x="238" y="210" text-anchor="middle">F</text>
+                <text class="g-label" x="344" y="210" text-anchor="middle">G</text>
+              </svg>
+            </div>
+            <h3>Tree</h3>
+            <p>A connected graph with no cycles.</p>
+          </article>
+
+          <article class="type-card">
+            <div class="type-figure">
+              <svg class="graph-svg" viewBox="0 0 400 240" role="img" aria-label="Regular graph with five vertices, each with degree two.">
+                <line class="g-edge" x1="200" y1="44" x2="274" y2="98"/>
+                <line class="g-edge" x1="274" y1="98" x2="246" y2="185"/>
+                <line class="g-edge" x1="246" y1="185" x2="154" y2="185"/>
+                <line class="g-edge" x1="154" y1="185" x2="126" y2="98"/>
+                <line class="g-edge" x1="126" y1="98" x2="200" y2="44"/>
+                <circle class="g-node g-node--accent" cx="200" cy="44" r="12"/>
+                <circle class="g-node g-node--accent" cx="274" cy="98" r="12"/>
+                <circle class="g-node g-node--accent" cx="246" cy="185" r="12"/>
+                <circle class="g-node g-node--accent" cx="154" cy="185" r="12"/>
+                <circle class="g-node g-node--accent" cx="126" cy="98" r="12"/>
+                <text class="g-label" x="200" y="22" text-anchor="middle">A</text>
+                <text class="g-label" x="295" y="91" text-anchor="middle">B</text>
+                <text class="g-label" x="259" y="203" text-anchor="middle">C</text>
+                <text class="g-label" x="141" y="203" text-anchor="middle">D</text>
+                <text class="g-label" x="105" y="91" text-anchor="middle">E</text>
+                <text class="g-note" x="200" y="126" text-anchor="middle">deg = 2</text>
+              </svg>
+            </div>
+            <h3>Regular graph</h3>
+            <p>Every vertex has the same degree.</p>
+          </article>
+
+          <article class="type-card">
+            <div class="type-figure">
+              <svg class="graph-svg" viewBox="0 0 400 240" role="img" aria-label="Bipartite graph with two sets of three vertices and edges only between the sets.">
+                <line class="g-edge g-edge--dashed" x1="200" y1="52" x2="200" y2="200"/>
+                <line class="g-edge" x1="112" y1="72" x2="288" y2="72"/>
+                <line class="g-edge" x1="112" y1="72" x2="288" y2="126"/>
+                <line class="g-edge" x1="112" y1="126" x2="288" y2="72"/>
+                <line class="g-edge" x1="112" y1="126" x2="288" y2="180"/>
+                <line class="g-edge" x1="112" y1="180" x2="288" y2="126"/>
+                <line class="g-edge" x1="112" y1="180" x2="288" y2="180"/>
+                <circle class="g-node g-node--accent" cx="112" cy="72" r="12"/>
+                <circle class="g-node g-node--accent" cx="112" cy="126" r="12"/>
+                <circle class="g-node g-node--accent" cx="112" cy="180" r="12"/>
+                <circle class="g-node g-node--alt" cx="288" cy="72" r="12"/>
+                <circle class="g-node g-node--alt" cx="288" cy="126" r="12"/>
+                <circle class="g-node g-node--alt" cx="288" cy="180" r="12"/>
+                <text class="g-note" x="112" y="40" text-anchor="middle">Set A</text>
+                <text class="g-note" x="288" y="40" text-anchor="middle">Set B</text>
+                <text class="g-label" x="88" y="77" text-anchor="end">A</text>
+                <text class="g-label" x="88" y="131" text-anchor="end">B</text>
+                <text class="g-label" x="88" y="185" text-anchor="end">C</text>
+                <text class="g-label" x="312" y="77">D</text>
+                <text class="g-label" x="312" y="131">E</text>
+                <text class="g-label" x="312" y="185">F</text>
+              </svg>
+            </div>
+            <h3>Bipartite graph</h3>
+            <p>Vertices split into two sets; edges only cross between them.</p>
+          </article>
+        </div>
+
+        <div class="block-head" data-reveal>
+          <h3>Formulas worth knowing</h3>
+          <p class="mono-label">Two essentials</p>
+        </div>
+        <div class="grid grid--2" data-reveal-group>
+          <article class="card formula-card">
+            <p class="mono-label">Handshaking lemma</p>
+            <p class="formula">Σ deg(v) = 2|E|</p>
+            <p>The sum of all vertex degrees equals twice the number of edges.</p>
+          </article>
+          <article class="card formula-card">
+            <p class="mono-label">Complete graph</p>
+            <p class="formula">|E| = n(n − 1) / 2</p>
+            <p>The number of edges in a complete graph with <span class="mono">n</span> vertices.</p>
+          </article>
+        </div>
+
+        <div class="block-head" data-reveal>
+          <h3>Worked examples</h3>
+          <p class="mono-label">Step by step</p>
+        </div>
+        <div class="solutions" data-reveal-group>
+          <details class="solution">
+            <summary>
+              <span><span class="mono">Example 01</span> Finding vertex degrees</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="solution-body">
+              <p>Consider the graph above, with edges AB, AD, BC, BD, and CD.</p>
+              <ol class="steps">
+                <li>A connects to B and D → degree 2</li>
+                <li>B connects to A, C, and D → degree 3</li>
+                <li>C connects to B and D → degree 2</li>
+                <li>D connects to A, B, and C → degree 3</li>
+              </ol>
+              <p class="answer-line">Total degree = 2 + 3 + 2 + 3 = 10. Edges = 5. Since 2(5) = 10, the Handshaking Lemma is satisfied.</p>
+            </div>
+          </details>
+
+          <details class="solution">
+            <summary>
+              <span><span class="mono">Example 02</span> Edges in a complete graph</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="solution-body">
+              <p>A complete graph has 5 vertices. Find its number of edges.</p>
+              <ol class="steps">
+                <li>E = n(n − 1) / 2</li>
+                <li>E = 5(5 − 1) / 2</li>
+                <li>E = 5(4) / 2</li>
+                <li>E = 20 / 2 = 10</li>
+              </ol>
+              <p class="answer-line">Answer: 10 edges.</p>
+            </div>
+          </details>
+
+          <details class="solution">
+            <summary>
+              <span><span class="mono">Example 03</span> Finding a missing degree</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="solution-body">
+              <p>An undirected graph has 6 edges. Five vertices have degrees 2, 3, 2, 3, and 1. Find the sixth degree.</p>
+              <ol class="steps">
+                <li>Total degree = 2 × 6 = 12</li>
+                <li>Known degree sum = 2 + 3 + 2 + 3 + 1 = 11</li>
+                <li>Missing degree = 12 − 11 = 1</li>
+              </ol>
+              <p class="answer-line">Answer: 1.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="cta-band" data-reveal>
+          <div>
+            <p class="mono-label">Watch</p>
+            <h3>See graph theory in motion.</h3>
+            <p>We used two explainer videos in our study — a short introduction and a longer lesson.</p>
+          </div>
+          <a class="btn btn--accent" href="videos.html">
+            Watch our videos
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE -->
+    <section class="section" id="practice">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker"><span>04</span> Our learning artifacts</p>
+          <h2>Practice makes <em>progress.</em></h2>
+          <p class="section-lede">Test your understanding with five quick questions. Choose an answer to reveal the correct response and a short explanation.</p>
+        </div>
+
+        <div class="quiz-shell" data-quiz data-reveal>
+          <div class="quiz-top">
+            <div>
+              <p class="mono-label">Self-check</p>
+              <h3>Five quick questions</h3>
+            </div>
+            <p class="quiz-score"><strong data-score>0</strong> / 5 correct</p>
+          </div>
+
+          <div class="quiz-list">
+            <article class="quiz-card" data-question data-explanation="A graph is built from vertices (the points) and edges (the connections between them).">
+              <h3><span>01</span> What are the two basic components of a graph?</h3>
+              <div class="options">
+                <button class="option" type="button" data-correct="false"><span class="key">A</span><span class="option-text">Numbers and equations</span></button>
+                <button class="option" type="button" data-correct="true"><span class="key">B</span><span class="option-text">Vertices and edges</span></button>
+                <button class="option" type="button" data-correct="false"><span class="key">C</span><span class="option-text">Rows and columns</span></button>
+              </div>
+              <p class="feedback" aria-live="polite"></p>
+            </article>
+
+            <article class="quiz-card" data-question data-explanation="Degree counts the number of edges attached to a vertex, so four connections mean a degree of 4.">
+              <h3><span>02</span> A vertex is connected to four other vertices. What is its degree?</h3>
+              <div class="options">
+                <button class="option" type="button" data-correct="false"><span class="key">A</span><span class="option-text">2</span></button>
+                <button class="option" type="button" data-correct="true"><span class="key">B</span><span class="option-text">4</span></button>
+                <button class="option" type="button" data-correct="false"><span class="key">C</span><span class="option-text">8</span></button>
+              </div>
+              <p class="feedback" aria-live="polite"></p>
+            </article>
+
+            <article class="quiz-card" data-question data-explanation="Use n(n − 1) / 2: 4 × 3 / 2 = 6 edges.">
+              <h3><span>03</span> How many edges are in a complete graph with 4 vertices?</h3>
+              <div class="options">
+                <button class="option" type="button" data-correct="false"><span class="key">A</span><span class="option-text">4</span></button>
+                <button class="option" type="button" data-correct="true"><span class="key">B</span><span class="option-text">6</span></button>
+                <button class="option" type="button" data-correct="false"><span class="key">C</span><span class="option-text">8</span></button>
+              </div>
+              <p class="feedback" aria-live="polite"></p>
+            </article>
+
+            <article class="quiz-card" data-question data-explanation="The Handshaking Lemma says the degree sum is twice the number of edges: 2 × 5 = 10.">
+              <h3><span>04</span> An undirected graph has 5 edges. What is its total degree sum?</h3>
+              <div class="options">
+                <button class="option" type="button" data-correct="false"><span class="key">A</span><span class="option-text">5</span></button>
+                <button class="option" type="button" data-correct="false"><span class="key">B</span><span class="option-text">15</span></button>
+                <button class="option" type="button" data-correct="true"><span class="key">C</span><span class="option-text">10</span></button>
+              </div>
+              <p class="feedback" aria-live="polite"></p>
+            </article>
+
+            <article class="quiz-card" data-question data-explanation="Directed graphs use arrows, or arcs, to show that an edge only goes one way.">
+              <h3><span>05</span> Which graph uses arrows to show the direction of connections?</h3>
+              <div class="options">
+                <button class="option" type="button" data-correct="true"><span class="key">A</span><span class="option-text">Directed graph</span></button>
+                <button class="option" type="button" data-correct="false"><span class="key">B</span><span class="option-text">Complete graph</span></button>
+                <button class="option" type="button" data-correct="false"><span class="key">C</span><span class="option-text">Undirected graph</span></button>
+              </div>
+              <p class="feedback" aria-live="polite"></p>
+            </article>
+          </div>
+
+          <div class="quiz-actions">
+            <button class="btn btn--ghost btn--sm" type="button" data-reset>Reset quiz</button>
+            <p class="mono" data-progress>0 of 5 answered</p>
+          </div>
+        </div>
+
+        <div class="topic-chips" data-reveal>
+          <a href="#paths">Eulerian paths &amp; circuits <span>→</span></a>
+          <a href="#paths">Hamiltonian paths &amp; cycles <span>→</span></a>
+          <a href="#discoveries">Handshaking lemma <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PATHS -->
+    <section class="section" id="paths">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker"><span>05</span> Sub-topics</p>
+          <h2>Eulerian &amp; Hamiltonian <em>paths.</em></h2>
+          <p class="section-lede">Two classic questions in graph theory: can you travel every edge exactly once, or every vertex exactly once?</p>
+        </div>
+
+        <div class="grid grid--2" data-reveal-group>
+          <article class="card path-card">
+            <p class="mono-label">Focus · edges</p>
+            <h3 class="path-title">Eulerian</h3>
+            <p>Travel every edge exactly once.</p>
+            <ul>
+              <li><strong>Path:</strong> uses every edge exactly once.</li>
+              <li><strong>Circuit:</strong> uses every edge exactly once and starts and ends at the same vertex.</li>
+            </ul>
+          </article>
+          <article class="card path-card">
+            <p class="mono-label">Focus · vertices</p>
+            <h3 class="path-title">Hamiltonian</h3>
+            <p>Visit every vertex exactly once.</p>
+            <ul>
+              <li><strong>Path:</strong> visits each vertex exactly once.</li>
+              <li><strong>Circuit:</strong> visits each vertex exactly once and returns to the starting vertex.</li>
+              <li>It is not necessary to use every edge.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="block-head" data-reveal>
+          <h3>Euler's theorem</h3>
+          <p class="mono-label">The odd-degree test</p>
+        </div>
+        <div class="theorem-grid" data-reveal-group>
+          <article class="theorem">
+            <span class="count">0</span>
+            <h3>Zero odd-degree vertices</h3>
+            <p>An Eulerian circuit exists.</p>
+          </article>
+          <article class="theorem">
+            <span class="count">2</span>
+            <h3>Exactly two odd-degree vertices</h3>
+            <p>An Eulerian path exists, but no circuit.</p>
+          </article>
+          <article class="theorem">
+            <span class="count">3+</span>
+            <h3>More than two odd-degree vertices</h3>
+            <p>Neither an Eulerian path nor a circuit exists.</p>
+          </article>
+        </div>
+
+        <div class="card dirac-card" data-reveal>
+          <div>
+            <p class="mono-label">Dirac's theorem</p>
+            <h3>A sufficient condition for Hamiltonian circuits.</h3>
+          </div>
+          <div>
+            <p>For a simple graph with <span class="mono">n ≥ 3</span> vertices, if every vertex has degree at least <span class="mono">n/2</span>, then the graph contains a Hamiltonian circuit.</p>
+            <p class="formula">deg(v) ≥ n / 2 for every vertex v</p>
+          </div>
+        </div>
+
+        <div class="block-head" data-reveal>
+          <h3>Side by side</h3>
+          <p class="mono-label">Comparison</p>
+        </div>
+        <div class="table-wrap" data-reveal>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Type</th>
+                <th scope="col">Covers</th>
+                <th scope="col">Starts &amp; ends</th>
+                <th scope="col">Uses every edge?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Eulerian path</td><td>Every edge exactly once</td><td>Different vertices</td><td>Yes</td></tr>
+              <tr><td>Eulerian circuit</td><td>Every edge exactly once</td><td>Same vertex</td><td>Yes</td></tr>
+              <tr><td>Hamiltonian path</td><td>Every vertex exactly once</td><td>Different vertices</td><td>No</td></tr>
+              <tr><td>Hamiltonian circuit</td><td>Every vertex exactly once</td><td>Same vertex</td><td>No</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHALLENGES -->
+    <section class="section" id="challenges">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker"><span>06</span> Challenges, mistakes &amp; breakthroughs</p>
+          <h2>Learning through <em>challenges.</em></h2>
+          <p class="section-lede">Every new topic came with a few wrong turns. Here is what tripped us up, and how we worked through it as a group.</p>
+        </div>
+
+        <div class="grid grid--2" data-reveal-group>
+          <article class="card challenge-card">
+            <p class="mono-label">Challenge 01</p>
+            <h3>Vertices vs. edges in complicated diagrams.</h3>
+            <p>At first, we confused the points with the connections, especially in larger graphs with many lines.</p>
+            <p class="solution-note"><strong>Our solution</strong>We practiced identifying points and connections in different graphs until the pattern became automatic.</p>
+          </article>
+          <article class="card challenge-card">
+            <p class="mono-label">Challenge 02</p>
+            <h3>Applying formulas with confidence.</h3>
+            <p>The Handshaking Lemma and the complete graph formula were easy to mix up when the problems became longer.</p>
+            <p class="solution-note"><strong>Our solution</strong>We reviewed each formula and solved sample problems step by step, checking our work together.</p>
+          </article>
+        </div>
+
+        <div class="grid grid--2 mistakes-breakthrough" data-reveal-group>
+          <div class="card mistakes">
+            <h3>Mistakes we fixed</h3>
+            <ul class="mistake-list">
+              <li>Confusing vertex degree with the number of vertices.</li>
+              <li>Forgetting to multiply the number of edges by two.</li>
+              <li>Assuming every graph has arrows.</li>
+              <li>Incorrectly counting edges.</li>
+            </ul>
+            <p class="mistakes-note">Checked and corrected as a group.</p>
+          </div>
+          <div class="card breakthrough">
+            <p class="mono-label">Our breakthrough</p>
+            <blockquote>"Graph theory is more than points and lines. It is a powerful way to understand relationships and connections in the real world."</blockquote>
+            <p>That shift changed how we looked at networks — and at mathematics.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPLICATIONS -->
+    <section class="section" id="applications">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker"><span>07</span> Mathematics beyond the classroom</p>
+          <h2>Math in the <em>real world.</em></h2>
+          <p class="section-lede">Graphs are not just diagrams on paper. They model the systems we use every day — often without noticing.</p>
+        </div>
+
+        <div class="grid grid--3" data-reveal-group>
+          <article class="card app-card">
+            <span class="app-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="7" r="3"/>
+                <circle cx="5.5" cy="18" r="2.5"/>
+                <circle cx="18.5" cy="18" r="2.5"/>
+                <path d="M10 9.5 7 15.5M14 9.5l3 6M8 18h8" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <p class="mono-label">01 — Social media</p>
+            <h3>People as vertices.</h3>
+            <p>Users are vertices and friendships are edges. Graph theory helps describe social networks and understand how people are connected.</p>
+          </article>
+
+          <article class="card app-card">
+            <span class="app-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 18c3-6 6 2 9-4s4 0 7-5" stroke-linecap="round"/>
+                <circle cx="4" cy="18" r="2"/>
+                <circle cx="20" cy="9" r="2"/>
+              </svg>
+            </span>
+            <p class="mono-label">02 — Transportation</p>
+            <h3>Routes as edges.</h3>
+            <p>Places or intersections are vertices and roads are edges. Weighted graphs help compare routes by distance or travel time.</p>
+          </article>
+
+          <article class="card app-card">
+            <span class="app-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="5" cy="6" r="2"/>
+                <circle cx="19" cy="6" r="2"/>
+                <circle cx="12" cy="18" r="2"/>
+                <path d="M7 6h10M6 7.7l5 8.6M18 7.7l-5 8.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <p class="mono-label">03 — Computer networks</p>
+            <h3>Devices in conversation.</h3>
+            <p>Devices are vertices and connections are edges. Graphs help analyze the possible paths information can take across a network.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFLECTION -->
+    <section class="section" id="reflection">
+      <div class="wrap">
+        <div class="reflection-panel" data-reveal>
+          <div class="reflection-side">
+            <p class="kicker"><span>08</span> Growth &amp; final reflection</p>
+            <h2>Our journey,<br><em>our growth.</em></h2>
+            <p class="mono-label">Finite Mathematics 2 · Graph Theory</p>
+          </div>
+          <div class="reflection-body">
+            <p class="reflection-quote">"The interesting part of any system is not the points — it's how they connect."</p>
+            <p>Throughout our study of graph theory, we learned how graphs represent objects and their connections through vertices and edges. We discovered important ideas such as degrees, paths, cycles, directed graphs, and weighted graphs. One of the most challenging parts was understanding and applying formulas — especially the Handshaking Lemma and the complete graph formula.</p>
+            <p>We overcame those difficulties through teamwork, discussion, and practice. Working as a group let us share ideas, correct mistakes, and deepen our understanding. We also realized that graph theory is at work all around us, from social media to transportation to computer networks. Overall, this journey helped us appreciate how mathematics can explain the connections in the world around us.</p>
+            <div class="chips">
+              <span>Teamwork</span>
+              <span>Patterns</span>
+              <span>Real-world math</span>
+            </div>
+            <p class="signature">— The Graph Theory Group</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-kicker">Finite Mathematics 2 · E-Portfolio</p>
+          <p class="footer-wordmark">Graph<br><em>Theory</em></p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="#about">About</a>
+          <a href="#start">Start</a>
+          <a href="#discoveries">Discoveries</a>
+          <a href="#practice">Practice</a>
+          <a href="#paths">Paths</a>
+          <a href="#challenges">Challenges</a>
+          <a href="#applications">Applications</a>
+          <a href="#reflection">Reflection</a>
+          <a href="videos.html">Videos</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> · Our learning journey</p>
+        <p>Built with vanilla HTML, CSS &amp; JavaScript</p>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+ <html lang="en">
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Graph Theory | Math Journey</title> 
+<style> @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap'); :root { --bg: #100923; --panel: #21143d; --violet: #9b72f5; --lavender: #c5aaff; --pink: #edb5ff; --white: #f8f3ff; --muted: #c1b2d9; } * { box-sizing: border-box; scroll-behavior: smooth; } body { margin: 0; font-family: 'Outfit', sans-serif; background: radial-gradient(ellipse at 15% 10%, #54258a55, transparent 40%), radial-gradient(ellipse at 90% 50%, #743bc233, transparent 40%), var(--bg); color: var(--white); overflow-x: hidden; } body::before { content: "∑ ∞ π ∫ √x ∆ θ"; position: fixed; inset: 0; font-family: 'Space Mono', monospace; font-size: 27px; line-height: 150px; letter-spacing: 35px; word-spacing: 50px; color: #c5aaff09; pointer-events: none; z-index: "-1;" } nav { position: sticky; top: 0; z-index: 10; background: #130a25eF; backdrop-filter: blur(16px); border-bottom: 1px solid #a879f533; padding: 15px 6%; display: flex; justify-content: space-between; align-items: center; gap: 20px; } .logo { font-weight: 800; color: var(--lavender); font-size: 20px; white-space: nowrap; } .navlinks { display: flex; gap: 20px; overflow-x: auto; } .navlinks a { color: var(--muted); text-decoration: none; font-size: 12px; white-space: nowrap; } .navlinks a:hover { color: var(--pink); } section { padding: 90px 8%; scroll-margin-top: 65px; } .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; } .tag { color: var(--pink); border: 1px solid #bd8bff66; background: #a36bff19; padding: 8px 18px; border-radius: 30px; font-size: 12px; letter-spacing: 3px; } h1 { font-size: clamp(43px, 8vw, 85px); line-height: 1.05; margin: 28px 0 15px; font-weight: 800; } .gradient { background: linear-gradient(100deg,#d9c5ff,#a77bff,#f3c0ff); "-webkit-background-clip:" text; color: transparent; } .hero p { max-width: 650px; color: var(--muted); line-height: 1.8; } .btn { display: inline-block; background: linear-gradient(110deg,#8250db,#b67bf9); padding: 13px 25px; border-radius: 30px; color: white; text-decoration: none; margin-top: 22px; font-weight: 600; box-shadow: 0 0 25px #a46bff44; } .math-art { margin-top: 50px; font-family: 'Space Mono',monospace; color: var(--lavender); font-size: 13px; line-height: 2.4; background: #ffffff08; border: 1px solid #bd9aff44; border-radius: 20px; padding: 20px 35px; box-shadow: 0 0 50px #8755c522; } .eyebrow { color: var(--pink); font-size: 12px; letter-spacing: 4px; text-transform: uppercase; } h2 { font-size: clamp(30px,5vw,48px); margin: 10px 0 20px; } .intro { color: var(--muted); line-height: 1.8; max-width: 750px; } .card-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 18px; margin-top: 35px; } .card { background: linear-gradient(140deg,#2d1b4b,#1c1233); border: 1px solid #b18af633; border-radius: 18px; padding: 24px; transition: .3s; } .card:hover { transform: translateY(-5px); border-color: var(--violet); box-shadow: 0 10px 30px #0003; } .card h3 { color: var(--lavender); } .card p, .card li { color: var(--muted); font-size: 14px; line-height: 1.8; } .card ul { padding-left: 20px; } .formula { font-family: 'Space Mono',monospace; color: var(--pink); background: #120a24; border-radius: 12px; padding: 15px; margin: 15px 0; overflow-wrap: anywhere; } .graph { width: 100%; max-width: 510px; display: block; margin: 20px auto; background: #160d2b; border: 1px solid #a77bff44; border-radius: 18px; } .graph line { stroke: #b89aff; stroke-width: 3; } .graph circle { fill: #c4a0ff; stroke: #fff; stroke-width: 1.5; } .graph text { fill: white; font-family: 'Outfit',sans-serif; font-size: 15px; } .example { border-left: 3px solid var(--violet); padding: 10px 20px; margin: 20px 0; background: #ffffff08; border-radius: 0 12px 12px 0; color: var(--muted); line-height: 1.8; } .member { text-align: center; } .photo { width: 105px; height: 105px; border-radius: 50%; border: 2px solid var(--violet); background: #39235d; display: grid; place-items: center; margin: auto; color: var(--lavender); font-size: 30px; } footer { text-align: center; padding: 35px; color: var(--muted); border-top: 1px solid #a879f533; font-size: 13px; } .quiz button { display: block; width: 100%; text-align: left; margin: 10px 0; padding: 13px; border-radius: 10px; background: #30204d; border: 1px solid #7555a8; color: white; cursor: pointer; font-family: inherit; } .quiz button:hover { background: #573583; } .answer { color: var(--pink); margin-top: 10px; } @media(max-width:650px) { nav { align-items: flex-start; flex-direction: column; } .navlinks { width: 100%; padding-bottom: 5px; } section { padding: 65px 6%; } } </style>
+ 
+</head>
+ <body> 
+    <nav> 
+        <div class="logo">∴ GRAPH THEORY</div> 
+        <div class="navlinks"> 
+            <a href="#home">Home</a> 
+            <a href="#starting">Starting Point</a> 
+            <a href="#discoveries">Discoveries</a> 
+            <a href="#artifacts">Artifacts</a> 
+            <a href="#challenges">Challenges</a> 
+            <a href="#applications">Applications</a> 
+            <a href="#reflection">Reflection</a> </div> </nav>
+     <!-- HOME --> 
+     <section class="hero" id="home"> 
+        <div class="tag">FINITE MATHEMATICS 2 • E-PORTFOLIO</div> 
+        <h1>The Beauty of<span class="gradient">Connections.</h1> 
+            <p> Explore the fascinating world of Graph Theory, where mathematics connects people, places, ideas, and everything around us. </p> 
+            <a class="btn" href="#starting">Explore Our Journey →</a> 
+            <div class="math-art"> G = (V, E)
+      ∑ deg(v) = 2|E|
+      E = n(n − 1) / 2
+      CONNECT • DISCOVER • UNDERSTAND </div> </section>
+ <!-- MEMBERS --> 
+    <section id="members"> 
+        <div class="eyebrow">01 • Introduction</div> 
+        <h2>Welcome to Our <span class="gradient">Math Journey</h2> 
+            <p class="intro"> Welcome to our digital portfolio! We are a group of learners exploring Graph Theory and discovering how mathematical connections explain the world around us. Our website presents the concepts, examples, challenges, and real-life applications we discovered along the way. </p> 
+            <div class="card-grid"> 
+                <div class="card"> 
+                    <h3>Our Topic</h3>
+                     <p>GRAPH THEORY</p> 
+                     <p>The mathematical study of vertices, edges, and the relationships between them.</p> </div> 
+                     <div class="card"> 
+                        <h3>Our Mission</h3> 
+                        <p>To understand mathematical networks and discover how they help solve real-world problems.</p> </div> </div> 
+                        <h3 style="margin-top:45px;color:#d1b5ff">Meet Our Group</h3> 
+                        <div class="card-grid"> <!-- Replace these placeholders with member photos and names -->
+                        <div class="card member">
+                        <div class="photo"><img src="Nikki.jpg" alt="Nikki Me Cabatingan"  style="width:100px; height:100px; border-radius: 50%; object-fit: cover;"></div>
+                        <h3>Nikki Me Cabatingan</h3>
+                        <p>Group Member</p></div> 
+                        <div class="card member">
+                        <div class="photo"><img src="Jhon.jpg" alt="Jhon Christian Manlangit"  style="width:100px; height: 100px; border-radius: 50%; object-fit: cover;"></div>
+                        <h3>Jhon Christian Manlangit</h3>
+                        <p>Group Member</p>
+                        </div> <div class="card member">
+                        <div class="photo"><img src="Mary.jpg" alt="Mary Christine Lagare"  style="width:100px; height: 100px; border-radius: 50%; object-fit: cover;"></div>
+                        <h3>Mary Christine Lagare</h3>
+                        <p>Group Member</p></div> 
+                        <div class="card member">
+                        <div class="photo"><img src="galo.jpg" alt="Aldry Boniel Galo"  style="width:100px; height: 100px; border-radius: 50%; object-fit: cover;"></div>
+                        <h3>Aldry Boniel Galo</h3>
+                        <p>Group Member</p></div> 
+                        <div class="card member">
+                        <div class="photo"><img src="asia.jpg" alt="Asia Labe"  style="width: 100px; height:100px; border-radius: 50%; object-fit: cover;"></div>
+                        <h3>Asia Labe</h3>
+                        <p>Group Member</p>
+                        </div> <div class="card member">
+                        <div class="photo"><img src="lopez.jpg" alt="Chris Meguil Lopez"  style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover;    "></div>
+                        <h3>Chris Meguil Lopez</h3>
+                        <p>Group Member</p></div> 
+                        <div class="card member">
+                        <div class="photo"><img src="she.png" alt="Shelainie Bulay-bulay"  style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover;"></div>
+                        <h3>Shelainie Bulay-bulay</h3>
+                        <p>Group Member</p></div> </div> </section>
+     <!-- STARTING POINT --> 
+     <section id="starting"> 
+        <div class="eyebrow">02 • Our Starting Point</div> 
+        <h2>Where Our <span class="gradient">Journey Begins</h2> 
+            <p class="intro"> Before learning Graph Theory, we knew that graphs could represent information. We wanted to discover how points and connections could explain relationships and networks. </p> 
+            <div class="card-grid"> 
+                <div class="card">
+                    <h3>01. Understand</h3>
+                    <p>Learn the basic terms, concepts, and properties of Graph Theory.</p></div> 
+                    <div class="card">
+                        <h3>02. Apply</h3>
+                        <p>Practice solving problems using graph theory principles and formulas.</p> </div> 
+                <div class="card">
+                    <h3>03. Discover</h3>
+                    <p>Explore how graphs are used in everyday life and technology.</p></div> </div> 
+                    <div class="card" style="margin-top:20px">
+                         <h3>Questions We Asked</h3> 
+                    <ul> 
+                        <li>What are vertices and edges?</li> 
+                        <li>How are different types of graphs classified?</li> 
+                        <li>How can Graph Theory help find routes?</li> 
+                        <li>Where can we see Graph Theory in everyday life?</li>                        
+                    </ul> </div> </section> 
+        <!-- DISCOVERIES --> 
+        <section id="discoveries"> 
+            <div class="eyebrow">03 • Our Mathematical Discoveries</div> 
+                <h2>Understanding <span class="gradient">Graph Theory</h2> 
+                    <p class="intro"> A graph is a mathematical structure consisting of vertices and edges. It is commonly written as G = (V, E), where V is the set of vertices and E is the set of edges. </p> 
+                    <svg class="graph" viewBox="0 0 500 260"> 
+                        <line x1="100" y1="80" x2="250" y2="45"/> 
+                        <line x1="100" y1="80" x2="170" y2="195"/> 
+                        <line x1="250" y1="45" x2="390" y2="100"/> 
+                        <line x1="170" y1="195" x2="390" y2="100"/> 
+                        <line x1="250" y1="45" x2="170" y2="195"/> 
+                        <line x1="100" y1="80" x2="390" y2="100 "/> 
+                        <circle cx="100" cy="80" r="13"/> 
+                        <circle cx="250" cy="45" r="13"/> 
+                        <circle cx="390" cy="100" r="13"/> 
+                        <circle cx="170" cy="195" r="13"/> 
+                        <text x="80" y="60">A</text> 
+                        <text x="245" y="25">B</text> 
+                        <text x="410" y="100">C</text> 
+                        <text x="145" y="225">D</text> 
+                                 <div class="card"><h3>Given:</h3><p>Vertices: A, B, C, D</p>
+                                    <p>Edges: AB, AC, AD, BC, BD, CD</p></div> 
+
+                        </svg> 
+                        <div class="card-grid"> 
+                            <div class="card">
+                                <h3>Vertex</h3>
+                                <p>A point or node representing an object in a graph.</p></div>
+                                 <div class="card"><h3>Edge</h3><p>A line connecting two vertices.</p></div> 
+                                 <div class="card"><h3>Degree</h3><p>The number of edges incident to a vertex.</p></div> 
+                                 <div class="card"><h3>Arc</h3><p>Edges with arrow on them, An arc show a one-way.</p></div> 
+                                 <div class="card"><h3>Path</h3><p>A sequence of vertices connected by edges.</p></div> 
+                                 <div class="card"><h3>Cycle</h3><p>A path that begins and ends at the same vertex.</p></div> 
+                                 <div class="card"><h3>Connected Graph</h3><p>A graph where every pair of vertices has a connecting path.</p></div> </div> 
+                                 <h2 style="margin-top:60px">Types of Graphs</h2> 
+                                 <div class="card-grid"> 
+                                    <div class="card">
+                                        <h3>Simple Graph</h3>
+                                        <p>Edges have no direction.</p>
+                                        <svg class="graph" viewBox="0 0 500 260">
+    <!-- Edges (Updated to match new vertex coordinates) -->
+    <!-- A (180, 60) to B (320, 60) -->
+    <line x1="180" y1="60" x2="320" y2="60" stroke="black" stroke-width="2" />
+    <!-- A (180, 60) to D (180, 200) -->
+    <line x1="180" y1="60" x2="180" y2="200" stroke="black" stroke-width="2" />
+    <!-- B (320, 60) to C (320, 200) -->
+    <line x1="320" y1="60" x2="320" y2="200" stroke="black" stroke-width="2" />
+    <!-- D (180, 200) to B (320, 200) -->
+    <line x1="180" y1="200" x2="320" y2="200" stroke="black" stroke-width="2" />
+
+    <!-- Vertices arranged in a 140x140 square -->
+    <!-- Top-Left (A) -->
+    <circle cx="180" cy="60" r="13" />
+    <!-- Top-Right (B) -->
+    <circle cx="320" cy="60" r="13" />
+    <!-- Bottom-Right (C) -->
+    <circle cx="320" cy="200" r="13" />
+    <!-- Bottom-Left (D) -->
+    <circle cx="180" cy="200" r="13" />
+
+    <!-- Labels positioned just outside each corner -->
+    <text x="155" y="45">A</text>
+    <text x="335" y="45">B</text>
+    <text x="335" y="220">C</text>
+    <text x="155" y="220">D</text>
+  </svg></div>
+                                        <div class="card">
+                                            <h3>Directed Graph</h3>
+                                            <p>Edges have arrows showing direction.</p>
+                                            <svg class="graph" viewBox="0 0 500 260">
+
+  <defs>
+    <marker id="arrow"
+            markerWidth="10"
+            markerHeight="10"
+            refX="8"
+            refY="5"
+            orient="auto"
+            markerUnits="strokeWidth">
+      <path d="M0,0 L5,5 L0,10 Z" fill="violet"/>
+    </marker>
+  </defs>
+
+  <!-- Arrow A to B -->
+  <line x1="180" y1="60" x2="320" y2="60"
+        stroke="black" stroke-width="1"
+        marker-end="url(#arrow)"/>
+
+  <!-- Arrow D to A -->
+  <line x1="180" y1="200" x2="180" y2="60"
+        stroke="black" stroke-width="1"
+        marker-end="url(#arrow)"/>
+
+  <!-- Arrow B to C -->
+  <line x1="320" y1="60" x2="320" y2="200"
+        stroke="black" stroke-width="1"
+        marker-end="url(#arrow)"/>
+
+  <!-- Arrow C to D -->
+  <line x1="320" y1="200" x2="180" y2="200"
+        stroke="black" stroke-width="1"
+        marker-end="url(#arrow)"/>
+
+  <!-- Vertices -->
+  <circle cx="180" cy="60" r="7"/>
+  <circle cx="320" cy="60" r="7"/>
+  <circle cx="320" cy="200" r="7"/>
+  <circle cx="180" cy="200" r="7"/>
+
+  <!-- Labels -->
+  <text x="155" y="45">A</text>
+  <text x="335" y="45">B</text>
+  <text x="335" y="220">C</text>
+  <text x="155" y="220">D</text>
+
+</svg>
+</div>
+                                            <div class="card"><h3>Weighted Graph</h3>
+                                                <p>Edges have numerical values such as distance or cost.</p>
+                                                <svg class="graph" viewBox="0 0 500 260">
+
+  <defs>
+    <marker id="arrow"
+            markerWidth="10"
+            markerHeight="10"
+            refX="8"
+            refY="5"
+            orient="auto"
+            markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 Z" fill="black"/>
+    </marker>
+  </defs>
+
+  <!-- Arrow A to B -->
+  <line x1="180" y1="60" x2="320" y2="60"
+        stroke="black" stroke-width="2"
+        marker-end="url(#arrow)"/>
+  <text x="250" y="48" text-anchor="middle">5</text>
+
+  <!-- Arrow A to D -->
+  <line x1="180" y1="60" x2="180" y2="200"
+        stroke="black" stroke-width="2"/>
+  <text x="165" y="135" text-anchor="middle">3</text>
+
+  <!-- Arrow B to C -->
+  <line x1="320" y1="60" x2="320" y2="200"
+        stroke="black" stroke-width="2"
+        marker-end="url(#arrow)"/>
+  <text x="335" y="135" text-anchor="middle">2</text>
+
+  <!-- Arrow D to C -->
+  <line x1="180" y1="200" x2="320" y2="200"
+        stroke="black" stroke-width="2"/>
+  <text x="250" y="220" text-anchor="middle">4</text>
+
+  <!-- Vertices -->
+  <circle cx="180" cy="60" r="13"/>
+  <circle cx="320" cy="60" r="13"/>
+  <circle cx="320" cy="200" r="13"/>
+  <circle cx="180" cy="200" r="13"/>
+
+  <!-- Vertex Labels -->
+  <text x="155" y="45">A</text>
+  <text x="335" y="45">B</text>
+  <text x="335" y="220">C</text>
+  <text x="155" y="220">D</text>
+
+</svg></div>
+                                                <div class="card"><h3>Complete Graph</h3>
+                                                    <p>Every pair of distinct vertices is connected.</p>  
+                                                    <svg class="graph" viewBox="0 0 500 260">
+    <!-- Edges (Updated to match new vertex coordinates) -->
+    <!-- A (180, 60) to B (320, 60) -->
+    <line x1="180" y1="60" x2="320" y2="60" stroke="black" stroke-width="2" />
+    <!-- A (180, 60) to D (180, 200) -->
+    <line x1="180" y1="60" x2="180" y2="200" stroke="black" stroke-width="2" />
+    <!-- B (320, 60) to C (320, 200) -->
+    <line x1="320" y1="60" x2="320" y2="200" stroke="black" stroke-width="2" />
+    <!-- D (180, 200) to B (320, 60) -->
+    <line x1="180" y1="200" x2="320" y2="60" stroke="black" stroke-width="2" />
+    <!-- A (180, 60) to C (320, 200) -->
+    <line x1="180" y1="60" x2="320" y2="200" stroke="black" stroke-width="2" />
+    <!-- D (180, 200) to C (320, 200) -->
+    <line x1="180" y1="200" x2="320" y2="200" stroke="black" stroke-width="2" />
+    <!-- Vertices arranged in a 140x140 square -->
+    <!-- Top-Left (A) -->
+    <circle cx="180" cy="60" r="13" />
+    <!-- Top-Right (B) -->
+    <circle cx="320" cy="60" r="13" />
+    <!-- Bottom-Right (C) -->
+    <circle cx="320" cy="200" r="13" />
+    <!-- Bottom-Left (D) -->
+    <circle cx="180" cy="200" r="13" />
+
+    <!-- Labels positioned just outside each corner -->
+    <text x="155" y="45">A</text>
+    <text x="335" y="45">B</text>
+    <text x="335" y="220">C</text>
+    <text x="155" y="220">D</text>
+  </svg></div></div>
+
+                        <div class="card-grid"> 
+                                    <div class="card">
+                                        <h3>Path Graph</h3>
+                                        <p>A path graph is a graph that consists of a single path.</p>
+                                        <svg class="graph" viewBox="0 0 500 260">
+    <!-- Edges (Updated to match new vertex coordinates) -->
+    <!-- A (60, 165) to B (200, 165) -->
+    <line x1="60" y1="165" x2="200" y2="165" stroke="black" stroke-width="2" />
+    <!-- B (200, 165) to C (320, 165) -->
+    <line x1="200" y1="165" x2="320" y2="165" stroke="black" stroke-width="2" />
+    <!-- C (320, 165) to D (440, 165) -->
+    <line x1="320" y1="165" x2="440" y2="165" stroke="black" stroke-width="2" />
+    <!-- Vertices -->
+  <circle cx="60" cy="165" r="13"/>
+  <circle cx="200" cy="165" r="13"/>
+  <circle cx="320" cy="165" r="13"/>
+  <circle cx="440" cy="165" r="13"/>
+
+  <!-- Vertex Labels -->
+  <text x="60" y="150" text-anchor="middle">A</text>
+  <text x="200" y="150" text-anchor="middle">B</text>
+  <text x="320" y="150" text-anchor="middle">C</text>
+  <text x="440" y="150" text-anchor="middle">D</text>
+  </svg></div>
+                                        <div class="card">
+                                            <h3>Cycle Graph</h3>
+                                            <p>Edges have arrows showing direction.</p>
+                                            <svg class="graph" viewBox="0 0 500 260">
+
+  <defs>
+    <marker id="arrow"
+            markerWidth="10"
+            markerHeight="10"
+            refX="8"
+            refY="5"
+            orient="auto"
+            markerUnits="strokeWidth">
+      <path d="M0,0 L5,5 L0,10 Z" fill="violet"/>
+    </marker>
+  </defs>
+
+  <!-- Arrow A to B -->
+  <line x1="180" y1="60" x2="320" y2="60"
+        stroke="black" stroke-width="1"/>
+
+  <!-- Arrow D to A -->
+  <line x1="180" y1="200" x2="180" y2="60"
+        stroke="black" stroke-width="1"/>
+
+  <!-- Arrow B to C -->
+  <line x1="320" y1="60" x2="320" y2="200"
+        stroke="black" stroke-width="1"/>
+
+  <!-- Arrow C to D -->
+  <line x1="320" y1="200" x2="180" y2="200"
+        stroke="black" stroke-width="1"/>
+
+  <!-- Vertices -->
+  <circle cx="180" cy="60" r="7"/>
+  <circle cx="320" cy="60" r="7"/>
+  <circle cx="320" cy="200" r="7"/>
+  <circle cx="180" cy="200" r="7"/>
+
+  <!-- Labels -->
+  <text x="155" y="45">A</text>
+  <text x="335" y="45">B</text>
+  <text x="335" y="220">C</text>
+  <text x="155" y="220">D</text>
+
+</svg>
+</div>
+                                            <div class="card"><h3>Tree Graph</h3>
+                                                <p>A tree is a connected graph with no cycles.</p>
+                                                <svg class="graph" viewBox="0 0 500 260">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+      refX="6" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6"
+        fill="none" stroke="#c49aff"
+        stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="500" height="300"
+    rx="20" fill="#190f2b"/>
+
+  <!-- Connections -->
+  <g stroke="#c49aff" stroke-width="2"
+    fill="none" marker-end="url(#arrow)">
+    <path d="M250 65 L130 135"/>
+    <path d="M250 65 L370 135"/>
+    <path d="M130 155 L65 235"/>
+    <path d="M130 155 L195 235"/>
+    <path d="M370 155 L305 235"/>
+    <path d="M370 155 L435 235"/>
+  </g>
+
+  <!-- Nodes -->
+  <g fill="#c49aff" stroke="#f0dfff"
+    stroke-width="1.5">
+    <circle cx="250" cy="55" r="7"/>
+    <circle cx="130" cy="145" r="7"/>
+    <circle cx="370" cy="145" r="7"/>
+    <circle cx="65" cy="245" r="7"/>
+    <circle cx="195" cy="245" r="7"/>
+    <circle cx="305" cy="245" r="7"/>
+    <circle cx="435" cy="245" r="7"/>
+  </g>
+
+  <!-- Labels -->
+  <g fill="#ffffff" font-size="13"
+    font-family="Arial" text-anchor="middle">
+    <text x="250" y="35">A</text>
+    <text x="130" y="125">B</text>
+    <text x="370" y="125">C</text>
+    <text x="65" y="275">D</text>
+    <text x="195" y="275">E</text>
+    <text x="305" y="275">F</text>
+    <text x="435" y="275">G</text>
+  </g>
+</svg></div>
+                                                <div class="card"><h3>Regular Graph</h3>
+                                                    <p>Regular graphs have all vertices of the same degree.</p>
+                                                    <svg class="graph" viewBox="0 0 500 260">
+
+    <defs>
+      <marker id="arrow"
+        markerWidth="10"
+        markerHeight="10"
+        refX="8"
+        refY="3"
+        orient="auto">
+        <path d="M0,0 L0,6 L9,3 z" fill="#c49aff"/>
+      </marker>
+    </defs>
+
+    <!-- Edges -->
+    <line x1="150" y1="60" x2="350" y2="60"
+      stroke="#c49aff" stroke-width="3"
+      marker-end="url(#arrow)"/>
+
+    <line x1="350" y1="60" x2="350" y2="200"
+      stroke="#c49aff" stroke-width="3"
+      marker-end="url(#arrow)"/>
+
+    <line x1="350" y1="200" x2="150" y2="200"
+      stroke="#c49aff" stroke-width="3"
+      marker-end="url(#arrow)"/>
+
+    <line x1="150" y1="200" x2="150" y2="60"
+      stroke="#c49aff" stroke-width="3"
+      marker-end="url(#arrow)"/>
+
+    <!-- Vertices -->
+    <circle cx="150" cy="60" r="7" fill="#c49aff"/>
+    <circle cx="350" cy="60" r="7" fill="#c49aff"/>
+    <circle cx="350" cy="200" r="7" fill="#c49aff"/>
+    <circle cx="150" cy="200" r="7" fill="#c49aff"/>
+
+    <!-- Labels -->
+    <g fill="#ffffff" font-size="14">
+      <text x="130" y="45">A</text>
+      <text x="365" y="45">B</text>
+      <text x="365" y="220">C</text>
+      <text x="130" y="220">D</text>
+    </g>
+<!-- Degree Labels -->
+<g fill="blue" font-size="16" font-weight="bold">
+    <text x="145" y="40">deg(A) = 2</text>
+    <text x="335" y="40">deg(B) = 2</text>
+    <text x="360" y="180">deg(C) = 2</text>
+    <text x="65" y="180">deg(D) = 2</text>
+</g>
+  </svg></div></div>
+                                <div class="card-grid"> 
+                                 <div class="card">
+                                        <h3>Bipartite Graph</h3>
+                                        <p>Vertices can be divided into two disjoint sets such that every edge connects a vertex from one set to a vertex from the other set.</p>
+                                         <svg class="graph" viewBox="0 0 500 260">
+            <g class="edge">
+                <line x1="120" y1="85" x2="380" y2="65"/>
+                <line x1="120" y1="85" x2="380" y2="150"/>
+                <line x1="120" y1="85" x2="380" y2="235"/>
+
+                <line x1="120" y1="150" x2="380" y2="65"/>
+                <line x1="120" y1="150" x2="380" y2="235"/>
+
+                <line x1="120" y1="215" x2="380" y2="150"/>
+                <line x1="120" y1="215" x2="380" y2="235"/>
+            </g>
+
+            <!-- Group labels -->
+            <text class="group-label" x="120" y="30"
+                  text-anchor="middle">Set A</text>
+
+            <text class="group-label" x="380" y="30"
+                  text-anchor="middle">Set B</text>
+
+            <!-- Left vertices -->
+            <circle class="vertex" cx="120" cy="85" r="10"/>
+            <circle class="vertex" cx="120" cy="150" r="10"/>
+            <circle class="vertex" cx="120" cy="215" r="10"/>
+
+            <!-- Right vertices -->
+            <circle class="vertex" cx="380" cy="65" r="10"/>
+            <circle class="vertex" cx="380" cy="150" r="10"/>
+            <circle class="vertex" cx="380" cy="235" r="10"/>
+
+            <!-- Vertex labels -->
+            <g class="vertex-label">
+                <text x="90" y="90" text-anchor="end">A</text>
+                <text x="90" y="155" text-anchor="end">B</text>
+                <text x="90" y="220" text-anchor="end">C</text>
+
+                <text x="410" y="70">D</text>
+                <text x="410" y="155">E</text>
+                <text x="410" y="240">F</text>
+            </g>
+              </svg></div>
+ </div>
+ 
+                        <div class="card">
+                            <h2 style="margin-top:60px">Important Formulas</h2> 
+                            
+                                                    <div class="card-grid"> 
+                                                        <div class="card">
+                                                        <h3>Handshaking Lemma</h3>
+                                                        <div class="formula">Σ deg(v) = 2|E|</div>
+                                                        <p>The sum of all vertex degrees equals twice the number of edges.</p> </div> 
+                                                        <div class="card">
+                                                            <h3>Complete Graph</h3>
+                                                            <div class="formula">E = n(n − 1) / 2</div>
+                                                            <p>Find the number of edges in a complete graph with n vertices.</p></div> 
+                                            </div> 
+                                                            <h2 style="margin-top:60px">Worked Examples</h2>
+                                                             <div class="card"> 
+                                                                <h3>Example 1: Finding Vertex Degrees</h3> 
+                                                                <p>Consider the graph above, with edges AB, AD, BC, BD, and CD.</p> 
+                                                                <div class="example"> A is connected to B and D: degree = 2.
+B is connected to A, C, and D: degree = 3.
+C is connected to B and D: degree = 2.
+D is connected to A, B, and C: degree = 3.
+
+Total = 2 + 3 + 2 + 3 = 10.
+Number of edges = 5.
+2(5) = 10. The Handshaking Lemma is satisfied. </div> </div> 
+<div class="card"> 
+    <h3>Example 2: Complete Graph</h3> 
+    <p>A complete graph has 5 vertices. Find its number of edges.</p> 
+    <div class="example"> E = n(n − 1) / 2
+E = 5(5 − 1) / 2
+E = 5(4) / 2
+E = 20 / 2
+<strong style="color:#e0c7ff">Answer: 10 edges. </div> </div> 
+    <div class="card"> 
+        <h3>Example 3: Missing Degree</h3> 
+        <p>An undirected graph has 6 edges. Five vertices have degrees 2, 3, 2, 3, and 1. Find the sixth degree.</p> 
+        <div class="example"> Total degree = 2(6) = 12.
+Known degree sum = 2 + 3 + 2 + 3 + 1 = 11.
+Missing degree = 12 − 11.
+<strong style="color:#e0c7ff">Answer: 1. </div> </div> 
+    <div class="card" style="margin-top:25px"> 
+        <h3>Learn More: Educational Video</h3> 
+        <p>Embed a relevant Graph Theory educational video.</p> 
+        <a href="Index1.html" style="color:#8e4ae0">Watch the Videos</a>
+
+        <p></p><a class="btn" href="https://www.youtube.com/results?search_query=graph+theory+introduction+vertices+edges" target="_blank">Find a Graph Theory Lesson ↗</a> </div> </section>
+     <!-- ARTIFACTS --> <section id="artifacts">
+         <div class="eyebrow">04 • Our Learning Artifacts</div>
+          <h2>Practice Makes <span class="gradient">Progress</h2>
+             <p class="intro">Test your understanding with these interactive Graph Theory questions!</p>
+              <div class="card quiz"> <h3>Question 1</h3> <p>What are the two basic components of a graph?</p> <button onclick="check(this,false)">A. Numbers and equations</button> <button onclick="check(this,true)">B. Vertices and edges</button> <button onclick="check(this,false)">C. Rows and columns</button> <p class="answer"></p> </div>
+               <div class="card quiz"> <h3>Question 2</h3> <p>A vertex is connected to four other vertices. What is its degree?</p> <button onclick="check(this,false)">A. 2</button> <button onclick="check(this,true)">B. 4</button> <button onclick="check(this,false)">C. 8</button> <p class="answer"></p> </div>
+                <div class="card quiz"> 
+                    <h3>Question 3</h3>
+                     <p>How many edges are in a complete graph with 4 vertices?</p> 
+                     <button onclick="check(this,false)">A. 4</button> <button onclick="check(this,true)">B. 6</button> 
+                     <button onclick="check(this,false)">C. 8</button> <p class="answer"></p> </div>
+                      <div class="card quiz"> <h3>Question 4</h3>
+                         <p>An undirected graph has 5 edges. What is its total degree sum?</p>
+                          <button onclick="check(this,false)">A. 5</button> <button onclick="check(this,false)">B. 15</button>
+                           <button onclick="check(this,true)">C. 10</button>
+                            <p class="answer"></p> </div>
+                             <div class="card quiz"> 
+                                <h3>Question 5</h3>
+                                 <p>What graph uses arrows to show the direction of connections?</p>
+                                  <button onclick="check(this,true)">A. Directed graph</button>
+                                   <button onclick="check(this,false)">B. Complete graph</button>
+                                    <button onclick="check(this,false)">C. Undirected graph</button>
+                                     <p class="answer"></p> </div> 
+                                     <div class="card" style="margin-top:25px"> 
+                                        <h3>Additional Topics to Explore</h3>
+                                         <ul> 
+                                            <li>Eulerian paths and circuits</li>
+                                             <li>Hamiltonian paths and cycles</li>
+                                              </ul> </div>
+                                                
+                                                 <!-- CHALLENGES --> 
+                                                 <section id="challenges"> 
+                                                    <div class="eyebrow">05 • Sub Topics</div>
+                                                     <h2>Eulerian and Hamiltonian Paths and Circuits</h2>
+
+                                                       <div class="card-grid"> <div class="card"><h3>Eulerian and Hamiltonian</h3> 
+                                                        <ul>
+                                                                <li>Eulerian focuses on Edges use every edges exactly once.</li> 
+                                                                <li>Hamiltonian focuses on Vertices, visiting each vertex exactly once.</li> 
+                                                                <li>Eulerian=Every edges, Hamiltonian=Every vertices</li></ul></div> </div> 
+                                                         <div class="card-grid"> <div class="card"> <h3>Eulerian Paths and Circuits</h3>
+                                                            
+                                                            <ul>
+                                                                <li>Eulerian Path traverses every edge exactly once.</li> 
+                                                                <li>Eulerian Circuit is an Eulerian Path that starts and ends at the same vertex.</li> 
+                                                                </ul>
+                                                                <p>Euler's Theorem</p>
+                                                             <ul>
+                                                                <li>0 odd degrees vertices=Eulerian Circuit exists.</li> 
+                                                                <li>Exactly 2 odd degrees vertices=Eulerian Path exists, but no circuit.</li>
+                                                                <li>More than 2 odd degrees vertices=No Eulerian Path or Circuit exists.</li> 
+                                                                </ul></div> </div><p></p>
+                                                             <div class="card"> 
+                                                                <h3>Hamiltonian Paths and Circuits</h3> 
+                                                                 <ul>
+                                                                <li>Hamiltonian Path visits each vertex exactly once.</li> 
+                                                                <li>Hamiltonian Circuit is a Hamiltonian Path that starts and ends at the same vertex.</li> 
+                                                                <li>Note:It is not necessary to use every edges.</li></ul> 
+                                                             <p>Dirac's Theorem</p>
+                                                                <ul>
+                                                                <li>for a simple graph with n vertices (n ≥ 3), if every vertex has degree at least n/2, then the graph has a Hamiltonian Circuit.</li>
+                                                                <li>In symbol (v) greater than or equal to n/2 for every vertex v.</li>
+                                                                </ul></div> </div> 
+                                                                <div class="card" style="margin-top:20px">
+
+                                                                 <h3>Eulerian paths and circuits vs. Hamiltonian paths and circuits.</h3>
+                                                                       <p>Comparison</p>
+                                                                     <ul>
+                                                                        <li>Eulerian paths-Every edges exactly once start and end at different vertices.</li>
+                                                                        <li>Eulerian circuits-Every edges exactly once and start and end at the same vertex.</li>
+                                                                        <li>Hamiltonian paths-Visit each vertex exactly once.</li>
+                                                                        <li>Hamiltonian circuits-Visit each vertex exactly once and return to the starting vertex.</li>
+                                                                     </ul>
+                                                                  
+                                                                         </div> </section> 
+                                                                          <section id="challenges"> 
+                                                    <div class="eyebrow">06 • Challenges, Mistakes, and Breakthroughs</div>
+                                                     <h2>Learning Through Challenges</h2>
+                                                         <div class="card-grid"> <div class="card"> <h3>Challenge 01</h3>
+                                                             <p>Understanding the difference between vertices and edges, especially in complicated diagrams.</p> 
+                                                             <p>Our Solution: We practiced identifying points and connections in different graphs.</p> </div> 
+                                                             <div class="card"> 
+                                                                <h3>Challenge 02</h3> 
+                                                                <p>Applying formulas such as the Handshaking Lemma and complete graph formula.</p> 
+                                                                <p>Our Solution: We reviewed formulas and solved sample problems step by step.</p> </div> </div> 
+                                                                <div class="card" style="margin-top:20px">
+                                                               
+                                                                
+                                                                     <p> </p>
+                                                                      <ul>
+                                                                         <li>Confusing vertex degree with the number of vertices.</li>
+                                                                         <li>Forgetting to multiply the number of edges by two.</li>
+                                                                         <li>Assuming every graph has arrows.</li>
+                                                                         <li>Incorrectly counting edges.</li> </ul>
+                                                                    
+                                                                
+                                                                         <h3>Our Breakthrough</h3> 
+                                                                         <p>We realized that Graph Theory is more than points and lines. It is a powerful mathematical way to understand relationships and connections in the real world.</p> </div> </section>
+                                                                         <!-- APPLICATIONS --> 
+     
+                                                                 <section id="applications"> <div class="eyebrow">07 • Mathematics Beyond the Classroom</div> 
+                                                                    <h2>Math in the Real World</h2> 
+                                                                    <div class="card-grid"> <div class="card"> 
+                                                                        <h3>01. Social Media</h3> 
+                                                                        <p>Vertices represent users, while edges represent friendships or connections.</p> 
+                                                                        <p>Graph Theory helps describe social networks and understand how people are connected.</p> </div> 
+                                                                        <div class="card"> 
+                                                                            <h3>02. Transportation</h3> 
+                                                                            <p>Vertices represent places or intersections. Edges represent roads.</p> 
+                                                                            <p>Weighted graphs can help compare routes based on distance or travel time.</p> </div>
+                                                                            <div class="card">                                                                              
+                                                                            <h3>03. Computer Networks</h3>
+                                                                            <p>Vertices represent devices and edges represent communication connections.</p> 
+                                                                            <p>Graph Theory helps analyze possible paths for information to travel.</p> </div> </div> 
+                                                                </section> <!-- REFLECTION --> 
+                                                                     <section id="reflection"> 
+                                                                        <div class="eyebrow">08 • Growth and Final Reflection</div> 
+                                                                        <h2>Our Journey, Our Growth</h2> 
+                                                                        <div class="card"> 
+                                                                        <p style="line-height:2;color:#d5c7eb"> Throughout our study of Graph Theory, we learned how mathematical graphs represent different objects and their connections through vertices and edges. We discovered important concepts such as degrees, paths, cycles, directed graphs, and weighted graphs. One of the most challenging parts was understanding and applying mathematical formulas, especially the Handshaking Lemma and the complete graph formula. We overcame these difficulties through teamwork, discussions, and solving practice problems together. Working as a group allowed us to share ideas, correct mistakes, and improve our understanding of the topic. We also realized that Graph Theory is useful in everyday life, especially in social media, transportation, and computer networks. Overall, this learning journey helped us appreciate how mathematics can explain connections in the world around us. </p> </div> </section> 
+                                                                        <footer> <div style="font-size:25px;color:#c7a4ff">∑ ∞ π ∫ √x</div> 
+                                                                            <p>FINITE MATHEMATICS 2 • GRAPH THEORY</p> <p>Connecting Ideas Through Mathematics.</p> 
+                                                                            <p>© 2026 • Our Learning Journey</p> </footer> 
+                                                                            <script> function check(button, correct) { const quiz = button.closest('.quiz'); const answer = quiz.querySelector('.answer'); answer.textContent = correct ? '✓ Correct! Great job!' : 'Not quite! Try again.'; answer.style.color = correct ? '#b9f6d0' : '#ffb4d0'; } </script> 
+</body> 
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Videos — Graph Theory E-Portfolio</title>
+  <meta name="description" content="Watch the Graph Theory group's videos: a short introduction and a full group discussion from our Finite Mathematics 2 e-portfolio.">
+  <meta name="theme-color" content="#f5f2ea">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("gt-theme"); } catch (error) { theme = null; }
+      if (!theme) {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="site-header is-scrolled">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="Graph Theory e-portfolio, back to home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M8 9 24 7M8 9 15 24M24 7 15 24M24 7 26 24M15 24 26 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="8" cy="9" r="2.4" fill="currentColor"/>
+          <circle cx="24" cy="7" r="2.4" fill="currentColor"/>
+          <circle cx="15" cy="24" r="2.4" fill="currentColor"/>
+          <circle cx="26" cy="24" r="2.4" fill="currentColor" opacity=".45"/>
+        </svg>
+        <span class="brand-text">Graph Theory<small>E-Portfolio</small></span>
+      </a>
+
+      <div class="nav-actions">
+        <a class="btn btn--ghost btn--sm btn--back" href="index.html" aria-label="Back to portfolio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="back-label">Back to portfolio</span>
+        </a>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="kicker"><span>Watch</span> Our videos</p>
+        <h1>Graph theory,<br><em>in motion.</em></h1>
+        <p class="section-lede">Two explainer videos we used in our graph theory study — a short introduction and a longer lesson covering the ideas behind this portfolio.</p>
+      </div>
+    </section>
+
+    <section class="section section--flush video-section">
+      <div class="wrap">
+        <div class="video-feature" data-reveal>
+          <div class="video-frame">
+            <video controls playsinline preload="none" poster="assets/img/group-video-1-poster.jpg">
+              <source src="assets/video/group-video-1.mp4" type="video/mp4">
+              Your browser does not support the video tag. <a href="assets/video/group-video-1.mp4">Download the video</a>.
+            </video>
+          </div>
+          <div class="video-copy">
+            <p class="mono-label">Video 01</p>
+            <h2>What is a graph?</h2>
+            <p>A short explainer that introduces graphs and where they appear — maps, social networks, and the internet.</p>
+            <div class="meta-chips">
+              <span class="chip">00:29</span>
+              <span class="chip">Vertical · 9:16</span>
+              <span class="chip">MP4</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-wide" data-reveal>
+          <div class="video-frame">
+            <video controls playsinline preload="none" poster="assets/img/group-video-2-poster.jpg">
+              <source src="assets/video/group-video-2.mp4" type="video/mp4">
+              Your browser does not support the video tag. <a href="assets/video/group-video-2.mp4">Download the video</a>.
+            </video>
+          </div>
+          <div class="video-meta">
+            <div>
+              <p class="mono-label">Video 02</p>
+              <h2>Introduction to graph theory.</h2>
+            </div>
+            <div class="meta-chips">
+              <span class="chip">13:52</span>
+              <span class="chip">Landscape · 16:9</span>
+              <span class="chip">MP4</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="video-note">Videos are stored locally in <span class="mono">assets/video/</span> and load only when you press play. They are used here for educational reference; all rights belong to their original creators.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-kicker">Finite Mathematics 2 · E-Portfolio</p>
+          <p class="footer-wordmark">Graph<br><em>Theory</em></p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="index.html#discoveries">Discoveries</a>
+          <a href="index.html#practice">Practice</a>
+          <a href="index.html#paths">Paths</a>
+          <a href="index.html#reflection">Reflection</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> · Our learning journey</p>
+        <p>Built with vanilla HTML, CSS &amp; JavaScript</p>
+        <a href="index.html">Back to portfolio ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
