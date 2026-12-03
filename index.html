@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
   <script>
     (function () {
       var theme, accent;
@@ -506,7 +506,7 @@
 
         <div class="block-head" data-reveal>
           <h3>Types of graphs</h3>
-          <p class="mono-label">09 structures</p>
+          <p class="mono-label">11 structures</p>
         </div>
         <p class="section-lede type-lede" data-reveal>Each graph type follows its own rules about how vertices and edges can connect.</p>
 
@@ -732,6 +732,39 @@
             </div>
             <h3>Bipartite graph</h3>
             <p>Vertices split into two sets; edges only cross between them.</p>
+          </article>
+
+          <article class="type-card">
+            <div class="type-figure">
+              <svg class="graph-svg" viewBox="0 0 400 240" role="img" aria-label="Connected graph showing vertices 1, 2, and 3 linked together by edges.">
+                <line class="g-edge" x1="112" y1="68" x2="288" y2="68"/>
+                <line class="g-edge" x1="288" y1="68" x2="288" y2="182"/>
+                <circle class="g-node g-node--accent" cx="112" cy="68" r="13"/>
+                <circle class="g-node g-node--accent" cx="288" cy="68" r="13"/>
+                <circle class="g-node g-node--accent" cx="288" cy="182" r="13"/>
+                <text class="g-label" x="112" y="44" text-anchor="middle">1</text>
+                <text class="g-label" x="288" y="44" text-anchor="middle">2</text>
+                <text class="g-label" x="288" y="214" text-anchor="middle">3</text>
+              </svg>
+            </div>
+            <h3>Connected graph</h3>
+            <p>Every vertex can be reached from any other vertex through a path of edges.</p>
+          </article>
+
+          <article class="type-card">
+            <div class="type-figure">
+              <svg class="graph-svg" viewBox="0 0 400 240" role="img" aria-label="Unconnected graph showing isolated vertices 1, 2, and 3 with no edges linking them.">
+                <circle class="g-node g-node--alt" cx="112" cy="76" r="13"/>
+                <circle class="g-node g-node--alt" cx="288" cy="72" r="13"/>
+                <circle class="g-node g-node--alt" cx="200" cy="178" r="13"/>
+                <text class="g-label" x="112" y="52" text-anchor="middle">1</text>
+                <text class="g-label" x="288" y="48" text-anchor="middle">2</text>
+                <text class="g-label" x="200" y="210" text-anchor="middle">3</text>
+                <text class="g-note" x="200" y="126" text-anchor="middle">no edges</text>
+              </svg>
+            </div>
+            <h3>Unconnected graph</h3>
+            <p>At least one vertex has no path connecting it to the rest of the graph.</p>
           </article>
         </div>
 
